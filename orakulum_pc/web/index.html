@@ -1,1 +1,62 @@
-
+<!doctype html><html lang="sk"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Orákulum pre počítač</title>
+<style>
+@font-face{font-family:Any;src:url(/web/anybody.ttf)}
+@font-face{font-family:Ins;src:url(/web/instrument.ttf);font-weight:400}
+@font-face{font-family:Ins;src:url(/web/instrument600.ttf);font-weight:600}
+:root{color-scheme:light dark;--bg:light-dark(#dfe8e6,#0a2024);--room:light-dark(#f4f8f7,#1d4a4f);--ink:light-dark(#0d2f36,#f1ede2);--soft:light-dark(#3f5c60,#aec3c1);--line:light-dark(#bccccaff,#29494d);--groove:light-dark(#c3d2cf,#143a3f);--hot:light-dark(#b8370f,#ff7a50);--onhot:light-dark(#fff,#2a0a00);--key:light-dark(#f4f8f7,#24555a);--edge:light-dark(#9fb5b2,#0c2b2f);--b1:light-dark(#fff,#fbf7ea);--b2:light-dark(#dde5e4,#c9cfc2);--b3:light-dark(#8fa3a4,#4e6462)}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 Ins,sans-serif;color:var(--ink);background:radial-gradient(70% 520px at 50% 0,var(--room),var(--bg)) no-repeat var(--bg);min-height:100vh}
+main{max-width:880px;margin:auto;padding:36px 28px 80px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font:600 21px Ins}h2{font:600 30px/1.2 Ins;letter-spacing:-.02em;text-wrap:balance}h3{font:600 19px Ins}
+p{color:var(--soft);max-width:62ch}section{padding:30px 0;border-top:1px solid var(--line)}section.top{border:0;text-align:center;padding:56px 0 44px}section.top p{margin:8px auto 0}
+.code{display:flex;justify-content:center;gap:10px;margin:0 0 34px;flex-wrap:wrap;padding:0;list-style:none}
+.ball{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font:38px Any;color:#0c2b30;position:relative;background:radial-gradient(circle at 36% 26%,var(--b1) 0 22%,var(--b2) 58%,var(--b3) 100%);animation:roll .7s cubic-bezier(.2,1.25,.4,1) backwards}
+.ball:nth-child(4){margin-right:26px}
+.ball:after{content:"";position:absolute;inset:auto 2px -13px;height:16px;border-radius:50%;background:radial-gradient(closest-side,light-dark(#0d2f3655,#0009),transparent);z-index:-1}
+@keyframes roll{from{transform:translateX(-140px) rotate(-200deg);opacity:0}}
+button{font:600 15px Ins;color:var(--ink);background:linear-gradient(light-dark(#fff,#2d6469),var(--key));border:0;border-radius:15px;min-height:46px;padding:0 20px;box-shadow:0 4px 0 var(--edge);cursor:pointer;transition:transform .16s,box-shadow .16s}
+button:hover{filter:brightness(1.06)}button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button.hot{background:linear-gradient(light-dark(#d14a1e,#ff916c),var(--hot));color:var(--onhot);box-shadow:0 4px 0 light-dark(#7d2409,#a83f1c)}
+button.link{background:none;box-shadow:none;color:var(--soft);padding:0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}.row+.row{border-top:1px solid var(--line)}.row small{display:block;color:var(--soft);font-size:14px}.acts{display:flex;gap:12px;flex-wrap:wrap}
+.track{height:18px;border-radius:9px;background:var(--groove);box-shadow:inset 0 3px 5px light-dark(#0d2f3640,#0008);position:relative;margin:22px 0 10px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--hot);opacity:.55}.track b{position:absolute;top:-6px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 36% 26%,#ffb79c,#f0592c 55%,#8f2c10)}
+.facts{display:flex;gap:34px;flex-wrap:wrap;margin:18px 0}.facts dt{color:var(--soft);font-size:14px}.facts dd{margin:0;font:24px Any}
+.pick{display:inline-flex;background:var(--groove);border-radius:16px;padding:4px;box-shadow:inset 0 3px 5px light-dark(#0d2f3630,#0007)}.pick button{background:none;box-shadow:none;min-height:42px}.pick button[aria-pressed=true]{background:linear-gradient(light-dark(#d14a1e,#ff916c),var(--hot));color:var(--onhot)}
+svg{width:100%;height:230px;display:block;overflow:visible}svg text{fill:var(--soft);font:13px Ins}.key{display:flex;gap:22px;font-size:14px;color:var(--soft);flex-wrap:wrap}.key span:before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--c);vertical-align:middle;margin-right:8px}.key .d:before{border-top-style:dashed}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;opacity:0;transition:opacity .12s}
+code{font:600 1em Ins;color:var(--ink)}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main><header><h1>Orákulum</h1><p id="who"></p></header>
+<section class="top" id="top"></section>
+<section id="job" hidden></section>
+<section><h3>Na čom učiť</h3><div class="row"><p id="devtext"></p><div class="pick" id="dev"></div></div></section>
+<section id="phones" hidden></section><section id="old" hidden></section>
+</main><div id="tip"></div>
+<script>
+const key=new URLSearchParams(location.search).get('t'),$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=(v,d=4)=>v==null?'–':v.toLocaleString('sk-SK',{minimumFractionDigits:d,maximumFractionDigits:d});
+const len=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0;return h?`${h} h ${m} min`:m?`${m} min`:`${s} s`},when=t=>new Date(t*1000).toLocaleString('sk-SK',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'});
+const size={svizna:'Svižná',velka:'Veľká',obrovska:'Obrovská'},game=j=>(j.hra??'LOTO 5 z 35')+(j.cast?`, ${j.cast}`:''),luck=j=>j.nahoda??Math.log(35);let shown={},data,pairing=false;
+function set(id,html){if(shown[id]===html)return;shown[id]=html;$(id).innerHTML=html;$(id).hidden=!html}
+async function talk(body){try{const r=await fetch(body?'/povel':'/stav',{method:body?'POST':'GET',headers:{'X-Kluc':key},body:body&&JSON.stringify(body)});if(r.ok){data=await r.json();draw()}}catch{set('top','<h2>Program je zatvorený</h2><p>Spusti ho znova cez Spusti.bat. Rozrobená práca bude pokračovať.</p>')}}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-co]');if(!b)return;if(b.dataset.co==='par'){pairing=!pairing;draw();return}talk({co:b.dataset.co,id:b.dataset.id})});
+function draw(){const d=data,run=d.prace.find(j=>j.stav=='bezi')||d.prace.find(j=>j.stav=='caka'),last=d.prace[0];
+ $('who').textContent=d.pc;const show=!d.telefony.length||pairing;
+ if(d.telefony.length>(draw.n??d.telefony.length))pairing=false;draw.n=d.telefony.length;
+ if(show)set('top',`<ul class="code" aria-label="Kód ${esc(d.kod.split('').join(' '))}">${[...d.kod].map((c,i)=>`<li class="ball" style="animation-delay:${i*55}ms">${c}</li>`).join('')}</ul><h2>Zadaj tento kód v telefóne</h2><p>V appke otvor AI a nájdi Učiť na počítači. Telefón musí byť na tej istej domácej sieti. Keby počítač nenašiel sám, adresa je <code>${esc(d.adresy.join(' alebo ')||'neznáma, počítač nie je v sieti')}</code>.</p>${pairing?'<br><button data-co="par">Zavrieť</button>':''}`);
+ else if(run)set('top',`<h2>${run.stav=='caka'?`${esc(game(run))} čaká v rade`:`Učím sieť: ${esc(game(run))}`}</h2><p>Telefón môže byť medzitým vypnutý aj mimo domu. Hotovú sieť si vyzdvihne, keď sa znova pripojí.</p>`);
+ else set('top',`<h2>${last?.stav=='hotovo'?(last.dorucene?'Sieť je v telefóne':'Sieť je hotová, čaká na telefón'):'Pripravené'}</h2><p>${last?.stav=='hotovo'&&!last.dorucene?'Otvor v telefóne Orákulum, vyzdvihne si ju samo.':'Učenie spustíš v telefóne na stránke AI pri hre, ktorú chceš učiť.'}</p>`);
+ if(run&&run.stav=='bezi'){const f=Math.min(1,run.ubehlo/run.sekundy);set('job',`<h3>${esc(run.uloha??'Pripravujem dáta')}</h3><p>${esc(run.siet??'')}${run.parametre?`, ${run.parametre.toLocaleString('sk-SK')} parametrov`:''}. ${esc(run.zariadenie??'')}</p><div class="track" role="progressbar" aria-valuenow="${f*100|0}" aria-label="Uplynutý čas"><i style="width:${f*100}%"></i><b style="left:${f*100}%"></b></div><p>Ešte ${len(run.sekundy-run.ubehlo)}</p><dl class="facts"><div><dt>Vyskúšané siete</dt><dd>${run.vyskusane}</dd></div><div><dt>Najlepšia chyba</dt><dd>${num(run.najlepsia)}</dd></div>${run.sampion?`<div><dt>Šampión z telefónu</dt><dd>${num(run.sampion)}</dd></div>`:''}<div><dt>Čistá náhoda</dt><dd>${num(luck(run))}</dd></div></dl>${plot(run.krivka||[],luck(run))}<br><p>${versus(run)} O tom, či sieť nahradí šampióna, rozhodne až súboj v telefóne na ťahoch, ktoré počítač nikdy nedostal.</p>${run.sprava?`<p>${esc(run.sprava)}</p>`:''}<br><div class="acts"><button data-co="koniec" data-id="${run.id}">Skončiť a poslať najlepšiu</button><button class="link" data-co="zrus" data-id="${run.id}">Zahodiť</button></div>`)}else set('job','');
+ $('devtext').textContent='Vybrané: '+(d.zvolene=='auto'?d.zariadenia[0].meno+' (automaticky)':d.zariadenia.find(z=>z.id==d.zvolene)?.meno)+'. Zmena platí od ďalšej práce.';
+ set('dev',[{id:'auto',meno:'Automaticky'},...d.zariadenia.map(z=>({id:z.id,meno:z.id=='cuda'?'Grafická karta':'Procesor'}))].map(z=>`<button data-co="zariadenie" data-id="${z.id}" aria-pressed="${d.zvolene==z.id}">${z.meno}</button>`).join(''));
+ set('phones',d.telefony.length?`<h3>Telefóny</h3>${d.telefony.map(p=>`<div class="row"><div>${esc(p.meno)}<small>${p.videny?(d.teraz-p.videny<15?'pripojený':'naposledy '+when(p.videny)):'od spustenia sa neozval'}</small></div><button class="link" data-co="zabudni" data-id="${p.id}">Zrušiť spárovanie</button></div>`).join('')}${show?'':'<br><button data-co="par">Spárovať ďalší</button>'}`:'');
+ const old=d.prace.filter(j=>j!=run);set('old',old.length?`<h3>Hotové práce</h3>${old.map(j=>`<div class="row"><div>${esc(game(j))}, ${when(j.od)}, ${j.stav=='hotovo'?esc(j.popis):j.stav=='chyba'?'nepodarilo sa':'zrušené'}<small>${j.stav=='hotovo'?`${size[j.velkost]}, vyskúšané siete: ${j.vyskusane}, chyba ${num(j.najlepsia)}${j.sampion?`, šampión z telefónu ${num(j.sampion)}`:''}. ${j.dorucene?'Doručené.':'Čaká, kým sa telefón ozve.'}`:esc(j.sprava||'')}</small></div>${j.stav=='hotovo'?`<button data-co="znova" data-id="${j.id}">Poslať znova</button>`:''}</div>`).join('')}`:'')}
+function versus(j){const g=j.sampion-j.najlepsia;if(!isFinite(g))return'Nižšia chyba tu ešte neznamená lepší tip.';
+ return g>0?`Najlepšia sieť je tu o ${num(g)} lepšia než šampión z telefónu. Je to len predbežné: počítač ju podľa týchto ťahov vyberal, takže na nich má výhodu.`:'Šampióna z telefónu tu zatiaľ žiadna sieť neprekonala.'}
+function plot(k,U){if(k.length<2)return'';const W=820,H=230,L=54,R=6,all=k.flat().concat(U).filter(v=>isFinite(v)),a=Math.min(...all),b=Math.min(Math.max(...all),U+.5),g=(b-a)*.12||.01,lo=a-g,hi=b+g,x=i=>L+(W-L-R)*i/(k.length-1),y=v=>H-24-(H-34)*(Math.min(v,hi)-lo)/(hi-lo),line=n=>k.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p[n]).toFixed(1)).join('');
+ return`<div class="key"><span style="--c:var(--hot)">overenie</span><span style="--c:var(--soft)">učenie</span><span class="d" style="--c:var(--soft)">čistá náhoda</span></div><svg id="plot" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Chyba siete po epochách">${[lo+g,U,hi-g].filter((v,i,l)=>i==1||Math.abs(y(v)-y(U))>18).map(v=>`<text x="0" y="${y(v)+4}">${num(v,3)}</text>`).join('')}<line x1="${L}" x2="${W}" y1="${y(U)}" y2="${y(U)}" stroke="var(--soft)" stroke-dasharray="5 5"/><path d="${line(0)}" fill="none" stroke="var(--soft)" stroke-width="2"/><path d="${line(1)}" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/><text x="${L}" y="${H-2}">1. epocha</text><text x="${W}" y="${H-2}" text-anchor="end">${k.length}. epocha</text></svg>`}
+document.addEventListener('mousemove',e=>{const s=e.target.closest?.('#plot'),t=$('tip');if(!s){t.style.opacity=0;return}const k=data.prace.find(j=>j.stav=='bezi')?.krivka;if(!k)return;const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(k.length-1,Math.round(((e.clientX-b.left)/b.width*820-54)/760*(k.length-1))));t.textContent=`${i+1}. epocha: overenie ${num(k[i][1])}, učenie ${num(k[i][0])}`;t.style.cssText=`opacity:1;left:${Math.min(e.clientX+14,innerWidth-300)}px;top:${e.clientY-40}px`});
+talk();setInterval(()=>talk(),1500);
+</script></html>
