@@ -37,7 +37,7 @@ Keď sa karta zistí zle, vyber ju ručne premennou `ORAKULUM_KARTA`. Hodnoty s�
 Pri novej verzii vymeň celý priečinok `pc`. Spárovanie aj rozrobená práca ostanú, sú uložené inde.
 
 ## Spustenie na Linuxe
-V priečinku `pc` spusti `./Spusti.sh` (alebo `sh Spusti.sh`) a pokračuj od tretieho kroku vyššie. Do systému sa nič neinštaluje a netreba práva správcu.
+V stiahnutom priečinku repozitára spusti `./Spusti.sh` (alebo `sh Spusti.sh`) a pokračuj od tretieho kroku vyššie. Do systému sa nič neinštaluje a netreba práva správcu.
 
 - **Distribúcie:** každá s glibc 2.28 alebo novším, teda Debian 10, Ubuntu 20.04, Fedora, Arch, openSUSE a ich odvodeniny ako Mint, Pop!_OS, Manjaro či EndeavourOS. Alpine a iné systémy s musl nie, PyTorch pre ne neexistuje. NixOS potrebuje `nix-ld`.
 - **Procesor ARM (aarch64):** len s kartou NVIDIA alebo na procesore, nevyskúšané.
