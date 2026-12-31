@@ -29,7 +29,7 @@ Na Linuxe je sťahovanie väčšie, rátaj aj s 10 GB miesta na disku.
 Keď sa karta zistí zle, vyber ju ručne premennou `ORAKULUM_KARTA`. Hodnoty sú `nvidia`, `amd-rx9000`, `amd-rx7000`, `amd-ryzenai`, `amd-rx6000`, `intel` a `cpu`. Vo Windows napíš v príkazovom riadku `set ORAKULUM_KARTA=intel` a potom `Spusti.bat`, na Linuxe `ORAKULUM_KARTA=intel ./Spusti.sh`.
 
 ## Spustenie vo Windows 11
-1. Skopíruj celý priečinok `pc` do počítača a otvor `Spusti.bat`. Prvý raz si stiahne Python a PyTorch, nič netreba inštalovať ručne.
+1. Stiahni celý repozitár do počítača a otvor `Spusti.bat`. Prvý raz si stiahne Python a PyTorch, nič netreba inštalovať ručne.
 2. Keď sa Windows opýta na sieť, povoľ **súkromné siete**.
 3. Otvorí sa stránka s kódom z ôsmich znakov. V telefóne otvor AI, Učiť na počítači, a kód opíš. Obe zariadenia musia byť na tej istej domácej sieti.
 4. V telefóne si na stránke AI hore zvoľ hru, vyber veľkosť siete a čas. Čierne okno nechaj otvorené.
