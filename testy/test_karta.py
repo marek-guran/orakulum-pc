@@ -8,6 +8,7 @@ import torch
 import karta
 from orakulum_pc import learn, skuska
 from orakulum_pc.desk import Desk
+from orakulum_pc.net import Config, Data, Net, write
 
 NV, UHD, ARC, RYZEN = ("10de", "2f04", "NVIDIA GeForce RTX 5070"), ("8086", "a780", "Intel(R) UHD Graphics 770"), ("8086", "e20b", "Intel(R) Arc(TM) B580 Graphics"), ("1002", "13c0", "AMD Radeon(TM) Graphics")
 
@@ -67,7 +68,7 @@ def test_precision_and_memory_by_card(monkeypatch):
     def card(hip=None, **p):
         def info(d):
             raise RuntimeError("doesn't support querying the available free memory")
-        monkeypatch.setattr(learn, "gpu_of", lambda d: SimpleNamespace(get_device_properties=lambda d: SimpleNamespace(total_memory=10e9, **p), memory_reserved=lambda d: 0, mem_get_info=info))
+        monkeypatch.setattr(learn, "card", lambda d: (SimpleNamespace(get_device_properties=lambda d: SimpleNamespace(total_memory=10e9, **p), memory_reserved=lambda d: 0, mem_get_info=info), 0))
         monkeypatch.setattr(torch.version, "hip", hip)
 
     card(has_bfloat16_conversions=True)
@@ -81,6 +82,39 @@ def test_precision_and_memory_by_card(monkeypatch):
     assert learn.precision("cuda") == torch.bfloat16
     card(None, gcnArchName="")
     assert learn.precision("cuda") == torch.bfloat16
+
+
+@pytest.mark.parametrize("kind", ["cuda", "xpu"])
+@pytest.mark.parametrize("index", ["", ":1"])
+def test_real_torch_functions_accept_device(kind, index, monkeypatch):
+    """Verzia 1.3.0 tu padala na RTX: „Expected a torch.device with a specified index“. Podvrhnutá je len vrstva pod PyTorchom."""
+    gpu, want, seen = getattr(torch, kind), int(index[1:] or 0), []
+    p = SimpleNamespace(total_memory=12e9, has_bfloat16_conversions=True, gcnArchName="")
+
+    def low(value):
+        return lambda *a: seen.append(a[-1]) or value
+
+    monkeypatch.setattr(gpu, "_lazy_init", lambda: None)
+    monkeypatch.setattr(gpu.memory, "_lazy_init", lambda: None)
+    monkeypatch.setattr(gpu, "is_initialized", lambda: True)
+    monkeypatch.setattr(gpu.memory, "is_initialized", lambda: True)
+    monkeypatch.setattr(gpu, "device_count", lambda: 2)
+    monkeypatch.setattr(torch._C, f"_{kind}_setMemoryFraction", low(None), raising=False)
+    monkeypatch.setattr(torch._C, f"_{kind}_memoryStats", low({"reserved_bytes": {"all": {"current": 1e9}}}), raising=False)
+    monkeypatch.setattr(gpu, "_get_device_properties", low(p), raising=False)
+    if kind == "cuda":
+        monkeypatch.setattr(gpu, "cudart", lambda: SimpleNamespace(cudaMemGetInfo=low((8e9, 12e9))))
+    else:
+        monkeypatch.setattr(torch._C, "_xpu_getMemoryInfo", low((8e9, 12e9)), raising=False)
+    # Dáta aj siete ostanú na procesore, sleduje sa len to, čo sa pýta karty.
+    monkeypatch.setattr(learn, "Data", lambda masks, device, drum, seen: Data(masks, "cpu", drum, seen))
+    monkeypatch.setattr(learn.torch, "arange", lambda *a, device=None, real=torch.arange: real(*a))
+    monkeypatch.setattr(Net, "to", lambda self, device: self)
+    draws = [31 << t % 30 for t in range(460)]
+    s = learn.Search({"tahy": draws, "casti": [50, 400, 400, 460], "velkost": "svizna", "seed": 1}, write([Net(Config(width=8))]), kind + index)
+    assert len(s.group()) > 1
+    assert seen and all(int(torch.device(i).index if isinstance(i, torch.device) else i) == want for i in seen)
+    assert learn.precision(kind + index) == torch.bfloat16
 
 
 def test_check_passes_on_processor_and_reports_broken_card():

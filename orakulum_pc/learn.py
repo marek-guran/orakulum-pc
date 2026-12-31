@@ -46,8 +46,10 @@ def strength(p):
     return alone, getattr(p, "multi_processor_count", 0) or getattr(p, "max_compute_units", 0), p.total_memory
 
 
-def gpu_of(device):
-    return getattr(torch, torch.device(device).type)
+def card(device):
+    """Modul karty a jej číslo. Číslo treba vždy: časť funkcií PyTorchu samotné „cuda“ bez čísla odmietne."""
+    d = torch.device(device)
+    return getattr(torch, d.type), d.index or 0
 
 
 def precision(device):
@@ -55,20 +57,21 @@ def precision(device):
     kind = torch.device(device).type
     if kind == "cpu":
         return torch.float32
-    p = gpu_of(device).get_device_properties(device)
+    gpu, i = card(device)
+    p = gpu.get_device_properties(i)
     good = p.has_bfloat16_conversions if kind == "xpu" else not (torch.version.hip and p.gcnArchName.startswith("gfx10"))
     return torch.bfloat16 if good else torch.float32
 
 
 def free(device):
     """Voľná pamäť karty vrátane tej, ktorú si program už drží."""
-    gpu = gpu_of(device)
-    held = gpu.memory_reserved(device)
+    gpu, i = card(device)
+    held = gpu.memory_reserved(i)
     try:
-        return gpu.mem_get_info(device)[0] + held
+        return gpu.mem_get_info(i)[0] + held
     except RuntimeError:
         # Niektoré ovládače Intel voľnú pamäť nepovedia.
-        return gpu.get_device_properties(device).total_memory * 0.7
+        return gpu.get_device_properties(i).total_memory * 0.7
 
 
 def full(e):
@@ -238,7 +241,8 @@ class Search:
         self.most = TOGETHER[job["velkost"]]
         if device != "cpu":
             # Bez hranice by ovládač vo Windows namiesto chyby potichu použil pomalú pamäť počítača.
-            gpu_of(device).set_per_process_memory_fraction(0.85, device)
+            gpu, i = card(device)
+            gpu.set_per_process_memory_fraction(0.85, i)
         on(sampion=joint([n.to(device) for n in self.start], self.data, self.stop))
 
     def group(self):
@@ -289,7 +293,7 @@ class Search:
             if best is None:
                 # Až tu, lebo kým sa výnimka spracúva, drží v pamäti karty celú sieť.
                 if self.device != "cpu":
-                    gpu_of(self.device).empty_cache()
+                    card(self.device)[0].empty_cache()
                 if self.most > 1:
                     self.most //= 2
                     continue

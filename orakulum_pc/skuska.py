@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 
 from . import learn
-from .net import Config, Data, Net
+from .net import Config, Data, Net, write
 
 
 def needed(device):
@@ -44,7 +44,10 @@ def main(device):
     here, there = curves("cpu"), curves(device)
     if len(here) != len(there) or any(not math.isfinite(b) or abs(a - b) > 0.02 for a, b in zip(here, there)):
         sys.exit(f"Karta počíta inak ako procesor: {there} namiesto {here}.")
-    learn.room(Config(), device)
+    # Príprava práce presne ako pri učení: hranica pamäte a veľkosť skupiny.
+    r = random.Random(6)
+    job = {"tahy": [sum(1 << n for n in r.sample(range(35), 5)) for _ in range(460)], "casti": [50, 400, 400, 460], "velkost": "svizna", "seed": 1}
+    learn.Search(job, write([Net(Config(width=8))]), device).group()
 
 
 if __name__ == "__main__":
