@@ -1,0 +1,26 @@
+[project]
+name = "orakulum-pc"
+version = "1.2.0"
+description = "Tréning siete pre appku Orákulum na grafickej karte alebo procesore"
+requires-python = ">=3.12,<3.15"
+dependencies = ["torch==2.16.0", "numpy>=2.1", "cryptography>=45"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'", "sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+# CUDA 13.2 pozná karty RTX 50 a zostavenie funguje aj bez grafickej karty.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["testy"]
+pythonpath = ["."]
