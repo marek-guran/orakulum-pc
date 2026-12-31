@@ -1,4 +1,5 @@
 import argparse
+import os
 import sys
 import threading
 import webbrowser
@@ -26,7 +27,10 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     threading.Thread(target=page.serve_forever, daemon=True).start()
     print(f"\n  Orákulum pre počítač\n\n  Učí sa na: {desk.label()}\n  Adresa:    {', '.join(link.addresses()) or 'bez siete'}\n  Okno:      {page.url}\n\n  Toto okno nechaj otvorené. Ukončíš ho klávesmi Ctrl+C.\n", flush=True)
-    if not q.bez_okna:
+    if desk.warning:
+        print(f"  Pozor: {desk.warning}\n", flush=True)
+    # Na Linuxe bez plochy by sa otvoril textový prehliadač priamo v tomto okne.
+    if not q.bez_okna and (not sys.platform.startswith("linux") or os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
         webbrowser.open(page.url)
     try:
         while True:

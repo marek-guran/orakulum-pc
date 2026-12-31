@@ -16,8 +16,8 @@ if not exist "%UV%" (
 )
 :spusti
 echo.
-echo   Pripravujem program. Prvy raz sa stahuju asi 3 GB, potom uz startuje hned.
+echo   Prvy raz sa stahuju radovo gigabajty podla karty, potom uz startuje hned.
 echo   Ked sa Windows opyta na siet, povol sukromne siete, inak ta telefon nenajde.
 set "UV_PROJECT_ENVIRONMENT=%LOCALAPPDATA%\Orakulum\prostredie"
-"%UV%" run --frozen --no-dev python -m orakulum_pc %*
+"%UV%" run --no-project --python 3.13 python karta.py %*
 if errorlevel 1 pause

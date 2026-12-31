@@ -30,10 +30,50 @@ TOGETHER = {"svizna": 16, "velka": 12, "obrovska": 4}
 
 
 def devices():
+    """Karta NVIDIA aj AMD (ROCm) je pre PyTorch „cuda“, Intel „xpu“. Pri viacerých sa berie najsilnejšia samostatná."""
     out = [("cpu", "Procesor")]
-    if torch.cuda.is_available():
-        out.insert(0, ("cuda", torch.cuda.get_device_name(0)))
+    for kind in ("xpu", "cuda"):
+        gpu = getattr(torch, kind)
+        if gpu.is_available():
+            best = max(range(gpu.device_count()), key=lambda i: (strength(gpu.get_device_properties(i)), -i))
+            out.insert(0, (f"{kind}:{best}" if best else kind, gpu.get_device_name(best)))
     return out
+
+
+def strength(p):
+    """Grafika v procesore má spoločnú pamäť, preto o nej veľkosť pamäte nič nehovorí."""
+    alone = not (getattr(p, "is_integrated", 0) or getattr(p, "is_integrated_gpu", False))
+    return alone, getattr(p, "multi_processor_count", 0) or getattr(p, "max_compute_units", 0), p.total_memory
+
+
+def gpu_of(device):
+    return getattr(torch, torch.device(device).type)
+
+
+def precision(device):
+    """bfloat16 len tam, kde ho karta naozaj vie. RX 6000 ho len napodobňuje, hoci PyTorch pri AMD vždy tvrdí, že ho vie."""
+    kind = torch.device(device).type
+    if kind == "cpu":
+        return torch.float32
+    p = gpu_of(device).get_device_properties(device)
+    good = p.has_bfloat16_conversions if kind == "xpu" else not (torch.version.hip and p.gcnArchName.startswith("gfx10"))
+    return torch.bfloat16 if good else torch.float32
+
+
+def free(device):
+    """Voľná pamäť karty vrátane tej, ktorú si program už drží."""
+    gpu = gpu_of(device)
+    held = gpu.memory_reserved(device)
+    try:
+        return gpu.mem_get_info(device)[0] + held
+    except RuntimeError:
+        # Niektoré ovládače Intel voľnú pamäť nepovedia.
+        return gpu.get_device_properties(device).total_memory * 0.7
+
+
+def full(e):
+    """Plná pamäť. Ovládače AMD a Intel ju občas ohlásia len obyčajnou chybou s textom."""
+    return isinstance(e, torch.OutOfMemoryError) or any(s in str(e).lower() for s in ("out of memory", "out_of_device_memory", "out_of_host_memory", "out_of_resources"))
 
 
 def candidate(size, seed, turn, like=None, few=False):
@@ -52,8 +92,9 @@ def room(c, device, drum=FIVE):
     if device == "cpu":
         return 1
     # Váhy, gradient, dva priemery optimalizátora, najlepšia epocha a medzivýsledky na jeden krok; odmerané na všetkých troch veľkostiach.
-    one = 22 * sum(r * k for _, r, k, _ in layout(c, drum)) + 32 * drum.pool * (23 * c.seq * c.hidden + 48 * c.layers * c.width)
-    return max(1, int((torch.cuda.mem_get_info()[0] + torch.cuda.memory_reserved()) * 0.8 / one))
+    wide = 1 if precision(device) == torch.bfloat16 else 2
+    one = 22 * sum(r * k for _, r, k, _ in layout(c, drum)) + 32 * drum.pool * (23 * c.seq * c.hidden + 48 * wide * c.layers * c.width)
+    return max(1, int(free(device) * 0.8 / one))
 
 
 def losses(net, data, ts):
@@ -117,7 +158,7 @@ def train(net, data, first, stop, epochs, patience, scale=1.0, teacher=None, kno
     má chybu blízko náhody a pri výbere by občas porazila naučené. [known] je sieť, ktorá sa už učila, tej stačí aj kúsok."""
     k = len(net.configs)
     cuda = data.x.device.type == "cuda"
-    net.half = torch.bfloat16 if cuda else torch.float32
+    net.half = precision(data.x.device)
     mixes = [torch.Generator().manual_seed(c.seed) for c in net.configs]
     torch.manual_seed(net.config.seed)
     opt = Steps(net, scale)
@@ -195,9 +236,9 @@ class Search:
         self.kept = kept or []  # (chyba, bajty)
         self.tried = tried
         self.most = TOGETHER[job["velkost"]]
-        if device == "cuda":
+        if device != "cpu":
             # Bez hranice by ovládač vo Windows namiesto chyby potichu použil pomalú pamäť počítača.
-            torch.cuda.set_per_process_memory_fraction(0.85)
+            gpu_of(device).set_per_process_memory_fraction(0.85, device)
         on(sampion=joint([n.to(device) for n in self.start], self.data, self.stop))
 
     def group(self):
@@ -241,11 +282,14 @@ class Search:
         while self.go() and left() > 0:
             try:
                 best, net = self.one()
-            except torch.cuda.OutOfMemoryError:
+            except RuntimeError as e:
+                if not full(e):
+                    raise
                 best = None
             if best is None:
                 # Až tu, lebo kým sa výnimka spracúva, drží v pamäti karty celú sieť.
-                torch.cuda.empty_cache()
+                if self.device != "cpu":
+                    gpu_of(self.device).empty_cache()
                 if self.most > 1:
                     self.most //= 2
                     continue

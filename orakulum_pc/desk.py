@@ -6,6 +6,7 @@ import re
 import secrets
 import shutil
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -13,7 +14,7 @@ import traceback
 from dataclasses import astuple
 from pathlib import Path
 
-from . import VERSION, learn, link
+from . import VERSION, learn, link, skuska
 from .net import FIVE, Drum, read
 
 HISTORY = 10
@@ -32,11 +33,23 @@ def put(path, data):
     os.replace(tmp, path)
 
 
+guard = None
+
+
 def awake(on):
-    """Kým sa učí, Windows nesmie počítač uspať."""
+    """Kým sa učí, systém nesmie počítač uspať."""
+    global guard
     if sys.platform == "win32":
         import ctypes
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | (1 if on else 0))
+    elif sys.platform.startswith("linux"):
+        if guard:
+            guard.stdin.close()
+            guard.wait()
+            guard = None
+        if on and shutil.which("systemd-inhibit"):
+            # cat skončí spolu s programom aj pri páde, takže zákaz spánku po ňom neostane.
+            guard = subprocess.Popen(["systemd-inhibit", "--what=idle:sleep", "--who=Orákulum", "--why=Učí sa sieť", "cat"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def check(job):
@@ -71,7 +84,8 @@ class Desk:
         f = self.root / "stav.json"
         self.state = json.loads(f.read_text("utf-8")) if f.exists() else {"id": secrets.token_hex(8), "telefony": {}, "zariadenie": "auto"}
         self.id = self.state["id"]
-        self.devices = learn.devices()
+        self.devices, self.warning = learn.devices(), ""
+        self.trust()
         self.last = {}
         self.jobs = {}
         for d in (self.root / "prace").iterdir():
@@ -111,6 +125,28 @@ class Desk:
         self.last[phone["id"]] = time.time()
 
     # ---- zariadenie ----
+
+    def trust(self):
+        """Kartu AMD alebo Intel pred prvým použitím vyskúša. Zlý ovládač vie program aj zhodiť, vtedy sa učí na procesore."""
+        device, name = self.devices[0]
+        if device == "cpu":
+            if os.environ.get("ORAKULUM_KARTA", "cpu") != "cpu":
+                self.warning = "Grafickú kartu PyTorch nevidí, učí sa na procesore. Zvyčajne pomôže aktuálny ovládač, na Linuxe aj práva na kartu (pozri README)."
+            return
+        if not skuska.needed(device):
+            return
+        key = f"{VERSION} {skuska.build()} {name}"
+        if self.state.get("overene") == key:
+            return
+        print(f"  Skúšam kartu {name}, prvý raz to môže trvať pár minút.", flush=True)
+        why = skuska.check(device)
+        if why:
+            print(f"  {why}", flush=True)
+            self.devices = self.devices[1:]
+            self.warning = f"Karta {name} neprešla skúškou, učí sa na procesore. Skús novší ovládač."
+        else:
+            self.state["overene"] = key
+            self.store()
 
     def device(self):
         names = [d for d, _ in self.devices]

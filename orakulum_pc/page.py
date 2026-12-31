@@ -29,7 +29,7 @@ def view(desk):
         jobs = sorted(desk.jobs.values(), key=lambda j: -j["od"])
         code = desk.pairing.current()
         return {"verzia": VERSION, "pc": desk.name, "adresy": link.addresses(), "kod": code, "platnost": max(0, int(desk.pairing.until - time.monotonic())), "telefony": phones,
-                "zariadenia": [{"id": d, "meno": n} for d, n in desk.devices], "zvolene": desk.state.get("zariadenie", "auto"), "teraz": time.time(),
+                "zariadenia": [{"id": d, "meno": n} for d, n in desk.devices], "zvolene": desk.state.get("zariadenie", "auto"), "teraz": time.time(), "varovanie": desk.warning,
                 "prace": [{k: v for k, v in j.items()} for j in jobs]}
 
 
@@ -61,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, files(__package__).joinpath("web", "index.html").read_bytes(), TYPES["html"])
         if u.path == "/stav" and self.headers.get("X-Kluc") == self.server.token:
             return self.reply(200, json.dumps(view(self.server.desk), ensure_ascii=False).encode())
-        self.reply(404, "Otvor okno cez Spusti.bat.".encode(), "text/plain; charset=utf-8")
+        self.reply(404, "Otvor okno cez program Orákulum.".encode(), "text/plain; charset=utf-8")
 
     def do_POST(self):
         if not self.allowed() or self.headers.get("X-Kluc") != self.server.token:

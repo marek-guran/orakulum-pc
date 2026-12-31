@@ -1,13 +1,368 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12, <3.15"
 resolution-markers = [
     "platform_machine == 'AMD64' and sys_platform == 'win32'",
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'aarch64' and sys_platform == 'linux'",
 ]
 supported-markers = [
     "platform_machine == 'AMD64' and sys_platform == 'win32'",
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'aarch64' and sys_platform == 'linux'",
+]
+conflicts = [[
+    { package = "orakulum-pc", extra = "amd-rx6000" },
+    { package = "orakulum-pc", extra = "amd-rx7000" },
+    { package = "orakulum-pc", extra = "amd-rx9000" },
+    { package = "orakulum-pc", extra = "amd-ryzenai" },
+    { package = "orakulum-pc", extra = "cpu" },
+    { package = "orakulum-pc", extra = "intel" },
+    { package = "orakulum-pc", extra = "nvidia" },
+]]
+
+[manifest]
+
+[[manifest.dependency-metadata]]
+name = "torch"
+version = "2.15.0+rocm10.2.0"
+requires-dist = ["filelock", "typing-extensions>=4.13.0", "setuptools>=77.0.3", "sympy>=1.13.3", "networkx>=2.5.1", "jinja2", "fsspec>=0.8.5", "rocm[libraries]~=10.2.0", "rocm-bootstrap>=0.3.0", "triton==3.9.0+git0a6e13e6.rocm10.2.0 ; sys_platform == 'linux'"]
+
+[[package]]
+name = "amd-torch-device-gfx1030"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1030", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1030/amd_torch_device_gfx1030-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1030/amd_torch_device_gfx1030-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1030/amd_torch_device_gfx1030-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1030/amd_torch_device_gfx1030-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1030/amd_torch_device_gfx1030-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1030/amd_torch_device_gfx1030-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1031"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1031", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1031/amd_torch_device_gfx1031-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1031/amd_torch_device_gfx1031-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1031/amd_torch_device_gfx1031-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1031/amd_torch_device_gfx1031-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1031/amd_torch_device_gfx1031-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1031/amd_torch_device_gfx1031-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1032"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1032", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1033"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1033", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1033/amd_torch_device_gfx1033-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1033/amd_torch_device_gfx1033-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1033/amd_torch_device_gfx1033-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1033/amd_torch_device_gfx1033-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1033/amd_torch_device_gfx1033-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1033/amd_torch_device_gfx1033-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1034"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1034", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1034/amd_torch_device_gfx1034-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1034/amd_torch_device_gfx1034-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1034/amd_torch_device_gfx1034-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1034/amd_torch_device_gfx1034-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1034/amd_torch_device_gfx1034-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1034/amd_torch_device_gfx1034-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1035"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1035", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1035/amd_torch_device_gfx1035-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1035/amd_torch_device_gfx1035-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1035/amd_torch_device_gfx1035-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1035/amd_torch_device_gfx1035-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1035/amd_torch_device_gfx1035-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1035/amd_torch_device_gfx1035-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1036"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1036", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1036/amd_torch_device_gfx1036-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1036/amd_torch_device_gfx1036-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1036/amd_torch_device_gfx1036-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1036/amd_torch_device_gfx1036-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1036/amd_torch_device_gfx1036-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1036/amd_torch_device_gfx1036-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1100"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1100", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1100/amd_torch_device_gfx1100-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1100/amd_torch_device_gfx1100-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1100/amd_torch_device_gfx1100-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1100/amd_torch_device_gfx1100-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1100/amd_torch_device_gfx1100-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1100/amd_torch_device_gfx1100-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1101"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1101", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1101/amd_torch_device_gfx1101-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1101/amd_torch_device_gfx1101-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1101/amd_torch_device_gfx1101-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1101/amd_torch_device_gfx1101-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1101/amd_torch_device_gfx1101-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1101/amd_torch_device_gfx1101-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1102"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1102", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1102/amd_torch_device_gfx1102-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1102/amd_torch_device_gfx1102-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1102/amd_torch_device_gfx1102-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1102/amd_torch_device_gfx1102-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1102/amd_torch_device_gfx1102-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1102/amd_torch_device_gfx1102-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1103"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1103", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1103/amd_torch_device_gfx1103-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1103/amd_torch_device_gfx1103-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1103/amd_torch_device_gfx1103-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1103/amd_torch_device_gfx1103-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1103/amd_torch_device_gfx1103-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1103/amd_torch_device_gfx1103-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx110x"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx110x/amd_torch_device_gfx110x-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1150"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1150", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1150/amd_torch_device_gfx1150-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1150/amd_torch_device_gfx1150-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1150/amd_torch_device_gfx1150-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1150/amd_torch_device_gfx1150-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1150/amd_torch_device_gfx1150-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1150/amd_torch_device_gfx1150-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1151"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1151", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1151/amd_torch_device_gfx1151-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1151/amd_torch_device_gfx1151-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1151/amd_torch_device_gfx1151-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1151/amd_torch_device_gfx1151-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1151/amd_torch_device_gfx1151-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1151/amd_torch_device_gfx1151-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1152"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1152", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1152/amd_torch_device_gfx1152-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1152/amd_torch_device_gfx1152-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1152/amd_torch_device_gfx1152-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1152/amd_torch_device_gfx1152-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1152/amd_torch_device_gfx1152-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1152/amd_torch_device_gfx1152-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1153"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1153", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1153/amd_torch_device_gfx1153-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1153/amd_torch_device_gfx1153-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1153/amd_torch_device_gfx1153-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1153/amd_torch_device_gfx1153-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1153/amd_torch_device_gfx1153-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1153/amd_torch_device_gfx1153-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx115x"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx115x/amd_torch_device_gfx115x-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx115x/amd_torch_device_gfx115x-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx115x/amd_torch_device_gfx115x-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx115x/amd_torch_device_gfx115x-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx115x/amd_torch_device_gfx115x-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx115x/amd_torch_device_gfx115x-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx12-0"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx12-0/amd_torch_device_gfx12_0-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx12-0/amd_torch_device_gfx12_0-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx12-0/amd_torch_device_gfx12_0-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx12-0/amd_torch_device_gfx12_0-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx12-0/amd_torch_device_gfx12_0-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx12-0/amd_torch_device_gfx12_0-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1200"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1200", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1200/amd_torch_device_gfx1200-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1200/amd_torch_device_gfx1200-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1200/amd_torch_device_gfx1200-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1200/amd_torch_device_gfx1200-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1200/amd_torch_device_gfx1200-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1200/amd_torch_device_gfx1200-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "amd-torch-device-gfx1201"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-device-gfx1201", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1201/amd_torch_device_gfx1201-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1201/amd_torch_device_gfx1201-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1201/amd_torch_device_gfx1201-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1201/amd_torch_device_gfx1201-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1201/amd_torch_device_gfx1201-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1201/amd_torch_device_gfx1201-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
 ]
 
 [[package]]
@@ -15,20 +370,32 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/44/de/f98430906df1545ffde0d543dd124a7a439bc2cd32b36b9c53f805df7333/cffi-2.1.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:68e62fe11f30d5ca8289242866f0a5291402d8529ca2178ab8afc5c9694ae890", size = 222389, upload-time = "2026-08-03T21:19:48.331Z" },
     { url = "https://files.pythonhosted.org/packages/b1/db/dceb9dd5b231e1da801793f8acc9f3c52a7e1afe40bb1aae37e02b0faad5/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf", size = 221822, upload-time = "2026-08-03T21:19:52.054Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/d2/6cd24ae3be000a634109c247d1475d62e5616d0dc78c82770942ec384248/cffi-2.1.1-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:208f941bb9d18e768138677f0a6d2ce01f590df56043dda1df1535ac57c88517", size = 225232, upload-time = "2026-08-03T21:19:53.109Z" },
     { url = "https://files.pythonhosted.org/packages/cb/52/3fa190537004dd7f0ab860a6dc7c0175b8667f68d1e618a46f5498d30250/cffi-2.1.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:210019b6c7cf07f081b4c54635c8cf744377001350e29cc0f81c4377b4797735", size = 223597, upload-time = "2026-08-03T21:19:54.515Z" },
     { url = "https://files.pythonhosted.org/packages/d9/79/615cc094e2fb508cade7de88d3b4f6c4ec2bab695c97bce9153dc65aadf5/cffi-2.1.1-cp312-cp312-win_amd64.whl", hash = "sha256:f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a", size = 185919, upload-time = "2026-08-03T21:19:56.89Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/f4/035513d4117049066b4779dc3b7c0c0fdad175fa13731c9f4003f1cd1478/cffi-2.1.1-cp313-cp313-ios_13_0_arm64_iphoneos.whl", hash = "sha256:b5bdfd1c873d4e093aabc0ca84c4ca6dbc4f752afb5c86f146d9742580c9da2e", size = 194248, upload-time = "2026-08-03T21:19:59.399Z" },
+    { url = "https://files.pythonhosted.org/packages/76/af/2aeb4dbb5fc41a04161ae9ff1518de7cec08e164f44a8ce6a4cf7fd2cd1d/cffi-2.1.1-cp313-cp313-ios_13_0_arm64_iphonesimulator.whl", hash = "sha256:31348097ff5bbe827ccc41795d4dd099d9f0625e7def00ee653c137a490c2a6c", size = 196908, upload-time = "2026-08-03T21:20:00.746Z" },
+    { url = "https://files.pythonhosted.org/packages/37/6f/3b5ce4c3b2192d250f04908f2bfd91ef34552ec8f7716a5d4abdb8d67bb2/cffi-2.1.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f16c709686a78c727bbbf059f92b0bf41c6fc60deec706d2dc19f529175a6125", size = 222369, upload-time = "2026-08-03T21:20:05.544Z" },
     { url = "https://files.pythonhosted.org/packages/95/95/86342356ff5953b3fb06f7ef7c5bee212d45e770abc7218d451b9148313c/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2", size = 221824, upload-time = "2026-08-03T21:20:09.274Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/ff/7b3429ff53aafe931ed8a5fc69f481bbef7ba6de87ddcbb63d08f483f613/cffi-2.1.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:a2d7755bef5a12ed488f4ef1f1b69ee9191d7396083b755a5d2295f6edb4768b", size = 225148, upload-time = "2026-08-03T21:20:10.7Z" },
     { url = "https://files.pythonhosted.org/packages/34/34/a95870b9221e09cf4f2ce3178b1a210abdfe63a1bd357da940418d7b8d15/cffi-2.1.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:e0bcb7e0f677f543555d2adff3bf19c05f66cdb4796e5ff602442ab2fe3c4ef7", size = 223564, upload-time = "2026-08-03T21:20:12.165Z" },
     { url = "https://files.pythonhosted.org/packages/60/a6/8b149b2c3f2e11aaa1618ef64500b45f50f22c57a977a4dff1aff1f91042/cffi-2.1.1-cp313-cp313-win_amd64.whl", hash = "sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d", size = 185688, upload-time = "2026-08-03T21:20:14.69Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/7b/d6bbf82b8b96e7391438898c42f5bd96dd02030fd5b64937d248220003e2/cffi-2.1.1-cp314-cp314-ios_13_0_arm64_iphoneos.whl", hash = "sha256:7dbb61fe3a7699468030f71bbe5f8a0e326a151daa91beb11a6fc1f980c55e1c", size = 194064, upload-time = "2026-08-03T21:20:17.148Z" },
+    { url = "https://files.pythonhosted.org/packages/94/e6/bcc91b283be94735e268487a054004f0aa19947b6348fa367db53230abc8/cffi-2.1.1-cp314-cp314-ios_13_0_arm64_iphonesimulator.whl", hash = "sha256:f24fb43132a4c6b4cb4eb029492919b2db645be6808d738f244fd146c03c32cb", size = 196720, upload-time = "2026-08-03T21:20:18.268Z" },
+    { url = "https://files.pythonhosted.org/packages/67/b8/b42132ca113dc567d37684437b46ca1dafc885902b02a110a02d5b511857/cffi-2.1.1-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:58acb8ab8e295e6c5ea12f888cbb13cf21511ef2a3303a23f4325c29d17fe5c1", size = 222328, upload-time = "2026-08-03T21:20:22.118Z" },
     { url = "https://files.pythonhosted.org/packages/e9/02/4e7d553a7ac4b4238b38b3c1b80d486e9d4436f8d2acbf87a0997fe3f402/cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96", size = 221525, upload-time = "2026-08-03T21:20:25.758Z" },
+    { url = "https://files.pythonhosted.org/packages/82/1d/a4aaf9babd75acb4d5f223bff71533bee748dd770a382619a798960ee9ba/cffi-2.1.1-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:64faea20f4e2613363a1a9b9c7dd73058f3ecd00133a511e72ad7c511658f527", size = 225053, upload-time = "2026-08-03T21:20:26.985Z" },
     { url = "https://files.pythonhosted.org/packages/81/10/5dc0e7bdd18e22107054288283380fc97a06ae3f1656a106908d666a3c88/cffi-2.1.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:5c58fe613dc5e5336357eff555824a314d8e43282600435c8d1cb6a7a2fedd13", size = 223213, upload-time = "2026-08-03T21:20:28.277Z" },
     { url = "https://files.pythonhosted.org/packages/a7/06/1c3e01e3ba14c39f6d10bfbac52753b7e22259e38088e5cfe1d704918690/cffi-2.1.1-cp314-cp314-win_amd64.whl", hash = "sha256:3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48", size = 187949, upload-time = "2026-08-03T21:20:45.623Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/9c/92934c3bea9f785b23eba304538c0b4d37a2a96d2431eb3a1bc87a11aa19/cffi-2.1.1-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:49cbc70e6542d4ccccb936558d1064a8012541e78f821f955cff24e357776c94", size = 223864, upload-time = "2026-08-03T21:20:32.571Z" },
     { url = "https://files.pythonhosted.org/packages/9a/95/eff5f0cee78d2eabc7eebffec40d3fc1876b5f3c95582e018bb4b99601f2/cffi-2.1.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:51b31d1c98274844cfd7838ce00bfc27c7423a4dc00fc0772fc3331c2cc90676", size = 223803, upload-time = "2026-08-03T21:20:36.564Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/01/579d39fb8bef00a335a23d83757b44feb24cd6345a2c451b64cb67b9c362/cffi-2.1.1-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:5e7cecbaadb83884793e05828cee59b210b24583b9c7425d0ba6a754fe22eb4e", size = 226763, upload-time = "2026-08-03T21:20:37.816Z" },
     { url = "https://files.pythonhosted.org/packages/8d/b0/0b44f47c60b01b57b6e2bbd92343f13a85a1d93bc46ccf6e47e244acd99c/cffi-2.1.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:25792eac27877609e7bb06d42ff88278a6624fff2ba9bbb523c09616b117e80f", size = 225688, upload-time = "2026-08-03T21:20:38.959Z" },
     { url = "https://files.pythonhosted.org/packages/56/78/31f00c1bcd97c9bbf55f1bfdf5bc809a5de8887473e90bb9960dca825e80/cffi-2.1.1-cp314-cp314t-win_amd64.whl", hash = "sha256:616f097f2fe415bc92a247f02e11f634e1f9e9a83d327e3c915c15089c87869e", size = 194104, upload-time = "2026-08-03T21:20:41.725Z" },
 ]
@@ -47,31 +414,49 @@ name = "cryptography"
 version = "51.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "platform_python_implementation != 'PyPy'" },
+    { name = "cffi", marker = "platform_python_implementation != 'PyPy' or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz", hash = "sha256:1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483", size = 909613, upload-time = "2026-12-04T04:10:42.507Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/a7/73/6be5b6f06254e4fbd438a809033da3b59d32211dad3a59b2f7745e7b9fe3/cryptography-51.0.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:51cc4746ce08b4c6eb6d923e2951e020f4caf4f42a9859a9e24a6fa9ca448536", size = 4867207, upload-time = "2026-12-04T04:08:50.792Z" },
     { url = "https://files.pythonhosted.org/packages/58/f5/f32332f6ed7c4938c234a69c8a67bb6392fc9923374a7ebc05a405f96d4b/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:aed7bd2c5880af4e8dca50e56433c2f796a024fd6320f6eec904e228fccecae9", size = 4884956, upload-time = "2026-12-04T04:08:52.998Z" },
+    { url = "https://files.pythonhosted.org/packages/31/5f/e52f9ec2a834bf8ce6e33e186bed4fcfce784a62d2cdca8d6e7c297d71c9/cryptography-51.0.1-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:ebbced27e4707c8871ba65533b3375a2686592f14a5e928d8006ecce8d548c95", size = 4871606, upload-time = "2026-12-04T04:08:54.912Z" },
     { url = "https://files.pythonhosted.org/packages/80/8f/a699c0a3342b6768ea37952b741634fc60bf541ded9da81ab92daba1f41a/cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4", size = 4923092, upload-time = "2026-12-04T04:08:59.755Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/a3/f19ac90e40ed072adba27feaf0175302576da40773314ad5cb120781868c/cryptography-51.0.1-cp311-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:5aab91224c3816f77309554a2ffa0d00df12c335fee028e17d448678a2bd71c3", size = 4871541, upload-time = "2026-12-04T04:09:03.609Z" },
     { url = "https://files.pythonhosted.org/packages/fa/c2/26ca25185c0c1c42b6fbb1ec514c6fdf139be1d791c9071fd36d88987503/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54", size = 4922676, upload-time = "2026-12-04T04:09:07.299Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/2d/fc2581202f5305be75713418bde7cc7eb571688536d75e6d28113fa80c9c/cryptography-51.0.1-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:4378e87a8501905bbc787de83e54bc6e443e414733a761d121f565d6627d75ac", size = 5010767, upload-time = "2026-12-04T04:09:09.1Z" },
     { url = "https://files.pythonhosted.org/packages/6b/c5/63bf655223cb217d1d2c7f19b522a40a08d4b0a9a1f5654d1e6b731b47d3/cryptography-51.0.1-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:cd58d026106a02004e3ddb0e4c117ae6dcd84efb2db406d5732e6410580d5dc9", size = 5197156, upload-time = "2026-12-04T04:09:10.846Z" },
     { url = "https://files.pythonhosted.org/packages/18/83/bf4889a36372945397435ab22b9129de03c8c3c6ae5f511fdb160e97797f/cryptography-51.0.1-cp311-abi3-win_amd64.whl", hash = "sha256:4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854", size = 3968981, upload-time = "2026-12-04T04:09:12.617Z" },
+    { url = "https://files.pythonhosted.org/packages/de/64/b6140f42f64adc0688954b4f36cea3f3fb871af48077db9c382eac667c5a/cryptography-51.0.1-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:7c0ecac00bd3c9701f1c2c81e9c7e7a277522435fac7ae9bbefb89e9fa033679", size = 4859292, upload-time = "2026-12-04T04:09:17.351Z" },
     { url = "https://files.pythonhosted.org/packages/4e/ad/f54930b9fe051fbce5c25d210709e6e4be002f14141f1abb8159b420c1e1/cryptography-51.0.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:752469503cefd78c5bf8a3fce5891c33e7a8599ea24975baf3a1625c965b72cc", size = 4881877, upload-time = "2026-12-04T04:09:19.016Z" },
+    { url = "https://files.pythonhosted.org/packages/78/eb/52cd17850db15f26e86c60fac23f67a1300254267681545212525da95bbc/cryptography-51.0.1-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:cb527240fde4208f58f70060afe969f8918d44c040b806fea33f61656364fc3e", size = 4865892, upload-time = "2026-12-04T04:09:20.819Z" },
     { url = "https://files.pythonhosted.org/packages/cf/a5/4524bcb5896667c18430aea45bb56075bdf722bbc72dee3688d5cf685dc7/cryptography-51.0.1-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:d5de04ef28dd58d97305f2f654da669357e47c60c8f2e4fdb2c5f7dd810e8f91", size = 4919544, upload-time = "2026-12-04T04:09:23.946Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/e7/c51886ebd6be6bbd572f5670e137ddccbc4661ff2364ca52d04b97208f32/cryptography-51.0.1-cp314-cp314t-manylinux_2_34_aarch64.whl", hash = "sha256:f5e4a92b9082051e025a19452879fb8007059a6b284830e02761ef01afd6981e", size = 4865662, upload-time = "2026-12-04T04:09:27.597Z" },
     { url = "https://files.pythonhosted.org/packages/5b/77/960c926d1b9717538ddc379fd790bcfa686bcb43dfe6d52d7fe9a0c4014f/cryptography-51.0.1-cp314-cp314t-manylinux_2_34_x86_64.whl", hash = "sha256:cbb33b9310d5e7e6a7d3858f5f28d623086f30cecfa96f6907fa140c777384d7", size = 4919173, upload-time = "2026-12-04T04:09:31.211Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/08/056e61128b0334ea3b3b3703a3d5815c2fdbc372b53a4c96f866bd2c82f9/cryptography-51.0.1-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:ddebf1cabba0b0b02a1d27f2ecbfe3f50f4fc2adcf05f013af2cbea7107d0692", size = 5000930, upload-time = "2026-12-04T04:09:34.04Z" },
     { url = "https://files.pythonhosted.org/packages/45/b5/1bcc6b87cae0f02a625c108df1cd10ee029dd4eca7b00283f7de2bd70f67/cryptography-51.0.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:52cbae405ab72281a338266a7a265885389d6fec26c9b74b217a317265b9616f", size = 5192778, upload-time = "2026-12-04T04:09:35.577Z" },
     { url = "https://files.pythonhosted.org/packages/bc/a3/c0c14e433c0b838c43c76b7a6b2e8b878dc3c936ddee6f573f8f0073da49/cryptography-51.0.1-cp314-cp314t-win_amd64.whl", hash = "sha256:0cef2293d42372bff229bf460f4f54901f57bc5cfdd3ad22db5eae905e28fd1b", size = 3947807, upload-time = "2026-12-04T04:09:37.322Z" },
+    { url = "https://files.pythonhosted.org/packages/94/8b/651c6a2c3f957483028f92b7471e54432f7488e5090324c3a7a829e40831/cryptography-51.0.1-cp315-abi3.abi3t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:5d2e7fddfe039993a8603acb4f57638a0126705f1f04273325ae8f49cc8941a0", size = 5104573, upload-time = "2026-12-04T04:09:42.018Z" },
     { url = "https://files.pythonhosted.org/packages/f0/92/0de81f03991458b5ddd02c4b8d5903aacaeecb04433e02e4db86514cece4/cryptography-51.0.1-cp315-abi3.abi3t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:5ed059e81573cec7d19f9e98d64579e80350a4ba02d492d4c3de5a9cfd2a961d", size = 5147534, upload-time = "2026-12-04T04:09:43.78Z" },
+    { url = "https://files.pythonhosted.org/packages/19/8e/0b27dc3a4962c24e5e3ca7d5002db1c2a612137532ab53ed9db2dec99b64/cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_28_aarch64.whl", hash = "sha256:9eb8ff98ecf6e3e9e6e8b71bf0c5947d9d78fce1ef1ee4f170448d3b3576d733", size = 5110873, upload-time = "2026-12-04T04:09:45.932Z" },
     { url = "https://files.pythonhosted.org/packages/ad/c6/d6b378e2f838f1d33720aad15f06026600cd95ac34c05c2fc2911891af72/cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl", hash = "sha256:3129a043c0e81426c840e6f0c2d7d90a7e316fe7eef4491338f3d78850d94fdc", size = 5184203, upload-time = "2026-12-04T04:09:49.111Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/c0/6aa6acdde9df21be9fbf4f3febb9da769c1cb65507a75d2c6264bf7296f2/cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl", hash = "sha256:69553d93ce383972bd24714f54eed406a793c6d9e8fe2c0054f9d7d57aa0f43e", size = 5110452, upload-time = "2026-12-04T04:09:52.708Z" },
     { url = "https://files.pythonhosted.org/packages/18/94/c212103d25149e9bc9766d42884483973f2fca74543c3eb669d9a4198902/cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl", hash = "sha256:8a16167d118419d8d0e1a1b9121259f29eed950cb850f09842f917f8e1922e04", size = 5183696, upload-time = "2026-12-04T04:09:56.158Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/ae/dc062befc83dae7d7825d24e5136853d5bf967d90ab1d82759c288cf2ab0/cryptography-51.0.1-cp315-abi3.abi3t-musllinux_1_2_aarch64.whl", hash = "sha256:4e802f7997fb7f77fe425df9d5e2da5e32ee2f01225a63ca785b8022cc811d41", size = 5251473, upload-time = "2026-12-04T04:09:57.733Z" },
     { url = "https://files.pythonhosted.org/packages/be/c9/61ebe69493ced17f6228c061bb5d9f01083a2a07fa306bdd707d821ac169/cryptography-51.0.1-cp315-abi3.abi3t-musllinux_1_2_x86_64.whl", hash = "sha256:3123f6118e8a944984a6ad1aace9ef2431641702af27538830f2487a3b19bf0d", size = 5466237, upload-time = "2026-12-04T04:09:59.496Z" },
     { url = "https://files.pythonhosted.org/packages/91/76/b4babd9382361ec837c7e6f8fb660472dcff0c6304fe3069604a23c9a6b3/cryptography-51.0.1-cp315-abi3.abi3t-win_amd64.whl", hash = "sha256:68713d40dab5766a3549bd8b1d07e9aa0ba268c149cf72e2e6f074f095dc6104", size = 4295205, upload-time = "2026-12-04T04:10:01.088Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/9b/5ac655631c6df557636755bae5b162516e177bd3248aca2e24d304e729e1/cryptography-51.0.1-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1910e35b139d9521455c7883e17b07d11a47ecbf45c75abf31324e27b0987eae", size = 4897330, upload-time = "2026-12-04T04:10:06.706Z" },
     { url = "https://files.pythonhosted.org/packages/c3/a6/019a2bc65b9d8cf6aea36a6556a4230ccebca8d0e7203e290779ae63ab0d/cryptography-51.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b5490f60ed5d4f30ac82248c09ed32fbf9c6db71d1bf71037063e4bbd7fce94f", size = 4918988, upload-time = "2026-12-04T04:10:08.566Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/7f/8adee4e07fa5e606305e5634daeb127771090c2f921e6c23e705baf25008/cryptography-51.0.1-cp39-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:ac0637b46738379d47752aba8beeb081fb5872e185616037a9879d5c3bf9d1cd", size = 4902490, upload-time = "2026-12-04T04:10:10.183Z" },
     { url = "https://files.pythonhosted.org/packages/f8/2e/418665987656f48f2cb2085095a7381f53b278f2f1b93061cfdcc92125bf/cryptography-51.0.1-cp39-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:a9ce87e3b7c2c61e1372b350b2456e8944704f816fb1d9c16e884e783bf013e3", size = 4955939, upload-time = "2026-12-04T04:10:14.145Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/ef/0158a5b6e4ccaaaf1f901a5321af97973c5768be693695b41ece1488fb07/cryptography-51.0.1-cp39-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:e144bf3a24ddf7aeec2310e9ffb56d55fc690e8a2e6f6c1b4bb6a565acc152ce", size = 4902107, upload-time = "2026-12-04T04:10:17.413Z" },
     { url = "https://files.pythonhosted.org/packages/4e/41/76689a4d611d6f4cc22b562e020fc2f864d5a7c84d9261a2f0b6396bc2cb/cryptography-51.0.1-cp39-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:0555f595f0c11827b2560d7f426cb8e7f149647fea4c51c459145864aca46d4c", size = 4955582, upload-time = "2026-12-04T04:10:21.57Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/7c/82c780143c5d443ec171827587540638206668fe73b2529000ff0a0901f8/cryptography-51.0.1-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:ea75cbfc150a4341ba46e24242031aba4600321941a17b356ee740d9078e1f67", size = 5041309, upload-time = "2026-12-04T04:10:23.097Z" },
     { url = "https://files.pythonhosted.org/packages/01/d2/2a2ba218ba37c393067e62e463357a43f3b15a16bfa13861f8b949a9cbcf/cryptography-51.0.1-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:6fe917cfba469a4a74cb2fd809d8ea31948f6435c3ce188cec79442667ab3490", size = 5231604, upload-time = "2026-12-04T04:10:24.812Z" },
     { url = "https://files.pythonhosted.org/packages/ce/c6/45e5c33ea2d06740f297fb44a351cf9b8d1bc8d633bff45c66716ee7b149/cryptography-51.0.1-cp39-abi3-win_amd64.whl", hash = "sha256:f2fba05f966c2b3e7f04b7978ffaf79c6c857d1535b8345968bd81958ff3f89b", size = 4002915, upload-time = "2026-12-04T04:10:26.556Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/07/11f56bfa3a516bbcb69e55675b205672c216a0b1afd077b53c8a5c553ea8/cryptography-51.0.1-pp312-pypy312_pp80-manylinux_2_28_aarch64.whl", hash = "sha256:c7c16cd854c7f1108c32deec31d5339cfc776a913b3d6f76fc8a259db11d90d2", size = 4841236, upload-time = "2026-12-04T04:10:30.036Z" },
     { url = "https://files.pythonhosted.org/packages/19/df/6865df35086ad668780e1b95c41710e1687f6dbc0a78d17c0260ea547821/cryptography-51.0.1-pp312-pypy312_pp80-manylinux_2_28_x86_64.whl", hash = "sha256:d22a62b50dd47cdc029f83a577a3323c93b68a7f739cc2dce48802e39b86f55c", size = 4878611, upload-time = "2026-12-04T04:10:31.544Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/73/6503028a2105194d139a463e6b9c5586ace65ba6fb8120852e444a1a1c15/cryptography-51.0.1-pp312-pypy312_pp80-manylinux_2_34_aarch64.whl", hash = "sha256:113c0b44fd338759c34f3abeb13e702f1eafba3208ab17657a837871ce6be955", size = 4841127, upload-time = "2026-12-04T04:10:33.062Z" },
     { url = "https://files.pythonhosted.org/packages/76/4c/828e5e5b73593ed694896aaaa5ee532883529090932f6e1704169b56da0b/cryptography-51.0.1-pp312-pypy312_pp80-manylinux_2_34_x86_64.whl", hash = "sha256:1f4ade0139eedcecb3777744c75b200b1886ca5d039f817030f5b6f49fdc40b8", size = 4878349, upload-time = "2026-12-04T04:10:34.726Z" },
     { url = "https://files.pythonhosted.org/packages/e5/b7/c528a77e13748c9cca7c23a270e5bd7400ef3697cf0951b768ffab254d3a/cryptography-51.0.1-pp312-pypy312_pp80-win_amd64.whl", hash = "sha256:8d0835ab911560fe3f05a7788962702100bdc7a0673448f9079fe1daf5218a80", size = 3930455, upload-time = "2026-12-04T04:10:36.457Z" },
 ]
@@ -81,13 +466,21 @@ name = "cuda-bindings"
 version = "13.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-pathfinder" },
+    { name = "cuda-pathfinder", marker = "sys_platform != 'win32'" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/03/ed/cebf3832661094e57804f4bb98cccbf756978a12d748f02dacb03f79f786/cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:956b02834f51bbc18149f1b064ec494027bd30af164cbedcb2f836958ef36ddc", size = 7340228, upload-time = "2026-12-08T01:03:26.951Z" },
     { url = "https://files.pythonhosted.org/packages/84/66/e9c8ab43f7ebeeb0dadf575f76d3a277b7b52157c88c0e1e74a0d9a61611/cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fb2dc7ec757658eaa49cabb6cc940fef6c52e896dfd1c26e13f34f389240e31b", size = 8371525, upload-time = "2026-12-08T01:03:28.746Z" },
+    { url = "https://files.pythonhosted.org/packages/72/1a/bf0f94cc32e3285d75a59365574e824a3d2b9460c6e705c6a7ef58e250b9/cuda_bindings-13.5.1-cp312-cp312-win_amd64.whl", hash = "sha256:48f07db5c8b6181bfb6c8af29fecea42d2d854e99db86db50670f5a0874a16cd", size = 8490455, upload-time = "2026-12-08T01:03:30.424Z" },
+    { url = "https://files.pythonhosted.org/packages/04/0a/05a4f5e2b81838419b77c97f6d6d9de706d5461f25dcd3063ad4bd5b95fb/cuda_bindings-13.5.1-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b69a347ba7b5e16e8a300d1b85754f0d6990e7d71654b3ca3cbec230713ce091", size = 7372466, upload-time = "2026-12-08T01:03:34.339Z" },
     { url = "https://files.pythonhosted.org/packages/ce/bf/43345ee5fd5c517e3f007dcdbd92cdb897b18cd23f3980e9802e49922c48/cuda_bindings-13.5.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:25aaf2c2fdd5ea901e6af1db09eb7e7b18d9829ba12ffcdbbee1f7023d75285d", size = 8369949, upload-time = "2026-12-08T01:03:36.083Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/ca/d07dcefa123efa990ffaaaad6e5267bd4ac747f89dcc96735e50f2ef41c3/cuda_bindings-13.5.1-cp313-cp313-win_amd64.whl", hash = "sha256:7d3f100fc74b05d0d9cb5ae85f6f9f59871a7eb665313f4c73aafbc88f2bb3bb", size = 8427193, upload-time = "2026-12-08T01:03:37.765Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/74/e4b8a077144f3a21fd693f91db06de25c932bc96fcd9ef0818d1fbbd1a60/cuda_bindings-13.5.1-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:47eb037d2f4091a35722978a0787513702cdffdcecf8646f4829331fdae029fb", size = 7458239, upload-time = "2026-12-08T01:03:41.759Z" },
     { url = "https://files.pythonhosted.org/packages/a2/d2/552682a6999bd5d9f0593e80a27bb8537315d902a43931362089f10a7388/cuda_bindings-13.5.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8a427799890c94b94ad919d9d752ada2228a33f939bb89314616219b07aee80d", size = 8428951, upload-time = "2026-12-08T01:03:43.982Z" },
+    { url = "https://files.pythonhosted.org/packages/50/5c/5381b228f6564b65ab1e312a60f03011f636e465deed73808939f8eeeb3e/cuda_bindings-13.5.1-cp314-cp314-win_amd64.whl", hash = "sha256:ea6086c34620b9f9db3c4cbefef2d8ae429b7f1b79c1f5910bb22d250d63bc13", size = 8606196, upload-time = "2026-12-08T01:03:46.52Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/dd/b408f1875dd6e52ea41ffa5e66d4bb9ffe76bf16cb52715d0221a7c0572d/cuda_bindings-13.5.1-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a8098605ab84560f97087c09e6fd82be707bb5bbab50e13cb0eabbf8450a7234", size = 7541400, upload-time = "2026-12-08T01:03:50.616Z" },
     { url = "https://files.pythonhosted.org/packages/4c/28/fed51df971d357df688f48acdb6204046d725deaefc5ed12099902636add/cuda_bindings-13.5.1-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e8e4ca4cffdb596470160546341b269d93447337e2301eed0fd37cb7805bc924", size = 8323394, upload-time = "2026-12-08T01:03:52.808Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/1b/82a79f7ff33f61de1a4c16af348c616bb40c280466bebb984323675db6eb/cuda_bindings-13.5.1-cp314-cp314t-win_amd64.whl", hash = "sha256:44df263b020cee2b4c74724201ad454c8b3abfb33aeb0a99a965d5e582228c89", size = 9738654, upload-time = "2026-12-08T01:03:54.766Z" },
 ]
 
 [[package]]
@@ -108,8 +501,8 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "nvidia-cuda-nvrtc" },
+    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
+    { name = "nvidia-cuda-nvrtc", marker = "sys_platform == 'win32'" },
 ]
 cudart = [
     { name = "nvidia-cuda-runtime" },
@@ -125,13 +518,13 @@ cupti = [
     { name = "nvidia-cuda-cupti" },
 ]
 curand = [
-    { name = "nvidia-curand" },
+    { name = "nvidia-curand", marker = "sys_platform == 'win32'" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "nvidia-cusolver" },
-    { name = "nvidia-cusparse" },
-    { name = "nvidia-nvjitlink" },
+    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
+    { name = "nvidia-cusolver", marker = "sys_platform == 'win32'" },
+    { name = "nvidia-cusparse", marker = "sys_platform == 'win32'" },
+    { name = "nvidia-nvjitlink", marker = "sys_platform == 'win32'" },
 ]
 cusparse = [
     { name = "nvidia-cusparse" },
@@ -145,6 +538,20 @@ nvrtc = [
 ]
 nvtx = [
     { name = "nvidia-nvtx" },
+]
+
+[[package]]
+name = "dpcpp-cpp-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-opencl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-openmp", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-sycl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/de/47/ff9c0efa790d3d58e776a43726db8118f26c80e91b191d29bb7091dca7d3/dpcpp_cpp_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:aa614528b93506075eac5d5c0f1eae74e29559156d2633bf2b091059f766c812", size = 28739, upload-time = "2026-10-16T12:34:54.913Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/16/62036e0ed874eee531cf501be46b452cc83f5dd5566155a3cd3a0f9e6f83/dpcpp_cpp_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:83dceab0d1245f40e96e61d046912d2d4ddd083645473ac00f9d5f363b2543d5", size = 58376, upload-time = "2026-10-16T12:31:54.762Z" },
 ]
 
 [[package]]
@@ -175,11 +582,92 @@ wheels = [
 ]
 
 [[package]]
+name = "intel-cmplr-lib-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7a/60/c9232e85f37a7f9e40d800679341b27eae240e4992221b861e0f3882d109/intel_cmplr_lib_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:9f713083073a820d2496a6da8e8d4f3482aba6640f74521d25ea48dcebe72748", size = 41454395, upload-time = "2026-10-16T12:34:57.526Z" },
+    { url = "https://files.pythonhosted.org/packages/60/d3/3be0c4a92a90e839dbff94052228fc11fad3ed08b562f236ec8585b297ec/intel_cmplr_lib_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:bfeec6a2a1f032a36490cc46cb1d566813fd75fd9e068b80f231043abfb4dc98", size = 16196984, upload-time = "2026-10-16T12:31:57.422Z" },
+]
+
+[[package]]
+name = "intel-cmplr-lib-ur"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "umf", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f3/5b/10acaa79feeae68db3ee7e1e712cb007c665b05000c71a7e7afdab1750e6/intel_cmplr_lib_ur-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:0d0a5099aa2e1e38375b509c2a8182e719ed74aa656b2a800ddf6cfbd3384b80", size = 33070367, upload-time = "2026-10-16T12:35:00.896Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/25/546c8f9d6e4d9501e848d352ecac99dc79e4bf41badc8ef1a2db6402637b/intel_cmplr_lib_ur-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:5bbf5f18ed13c801895d6f5fc40f0ef356344345b84c3bf29cc7b57bd3df9362", size = 672060, upload-time = "2026-10-16T12:32:00.153Z" },
+]
+
+[[package]]
+name = "intel-cmplr-lic-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/72/d6/58dcf2e05d7978d6786d61581ff85ff2559965a53dbc9f847223678b944d/intel_cmplr_lic_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:402d9bc7fd418ab2df7a75b0545cf447bb52e02bedf4e3af0e7d5809b66d749d", size = 18913, upload-time = "2026-10-16T12:35:03.481Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/62/617389f41eaac187d2b55bc1849b7a873e0f3f19b80e83d6952875c0c69f/intel_cmplr_lic_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:3941f1f6ace10167fd90f282f709af2e426fff29d5ca13c1ff10beb05aa86d79", size = 49550, upload-time = "2026-10-16T12:32:01.828Z" },
+]
+
+[[package]]
+name = "intel-opencl-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-cmplr-lic-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "tbb", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b9/ae/f011c86c610c631624d7caec75020d307080ddb0815d286b597b17e4e6e2/intel_opencl_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:6b6215a420598b4999ee01caca6d5cbe106aa4155c46c52377619c5aafce9f67", size = 224964968, upload-time = "2026-10-16T12:35:11.966Z" },
+    { url = "https://files.pythonhosted.org/packages/55/3f/23cd4bbbee1702dc2187bc9bc81beb47d3240a68e72e322dc3226f6b3a7c/intel_opencl_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:c900767f22f2dc2b3e67b8a8f54c7a608f367949c12ee8afce729b35cb19f243", size = 119327187, upload-time = "2026-10-16T12:32:09.307Z" },
+]
+
+[[package]]
+name = "intel-openmp"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-cmplr-lib-ur", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/79/fd/8c80ef4b540e62761bb62b6bde10c17339218f6a25e27aedac816ac5c4c1/intel_openmp-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:2308a1a3e74718a9cd8cccf218c34d8cd80b43d3b89dfbb01b38dee205c50980", size = 50322489, upload-time = "2026-10-16T12:35:17.817Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/81/3014f8c74e15bbea3de37e12ef43ea8df8fac498378162d1a89f28236398/intel_openmp-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:0fcd60701d6dcf8f17cd40c9733d7046ff3b82921a0a039bea2e6a68fb12c152", size = 23199644, upload-time = "2026-10-16T12:32:13.886Z" },
+]
+
+[[package]]
+name = "intel-pti"
+version = "1.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2d/28/c11373a7c993a08736629fb6790ba87a23a2cb44a825133c7b2eac860992/intel_pti-1.2.1-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:2006e55bdffc0e37f0c9fb68fef8f3e4f86dd001796bce1eec68332d799c8dee", size = 1750158, upload-time = "2026-10-29T09:14:25.798Z" },
+    { url = "https://files.pythonhosted.org/packages/11/47/c87980461c1cd294ab0d35427314c5f96e090a8c3a0480246c923ec6139d/intel_pti-1.2.1-py2.py3-none-win_amd64.whl", hash = "sha256:fe09facac283db7e48fc2c570629f7f6db77e59d36be35be3edaf8d8fe3f505a", size = 787657, upload-time = "2026-11-02T11:44:38.275Z" },
+]
+
+[[package]]
+name = "intel-sycl-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-cmplr-lib-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-cmplr-lib-ur", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-cmplr-lic-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2d/e4/d00d83c95510bbf3837f956d1ad61245a5ca533bd1a84b176b789cb1e558/intel_sycl_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:ad920da1ffcb43edbc03422a7c85094997e6d578f9ab534743442af70bcbfaa1", size = 172457265, upload-time = "2026-10-16T12:35:24.386Z" },
+    { url = "https://files.pythonhosted.org/packages/51/db/4d3a99cfb75f7f9f671979f4fea41629be06a77fef55c3c811970a8698e1/intel_sycl_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:16533cb8a6bc10f884201b354b8d167b041af42eeff06cc3f5af0a025bc8bac7", size = 75001270, upload-time = "2026-10-16T12:32:18.844Z" },
+]
+
+[[package]]
 name = "jinja2"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "markupsafe" },
+    { name = "markupsafe", marker = "(platform_machine != 'x86_64' and sys_platform != 'win32' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-cpu') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine == 'x86_64' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine == 'x86_64' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx6000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (sys_platform == 'win32' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (sys_platform == 'win32' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (extra != 'extra-11-orakulum-pc-amd-rx6000' and extra != 'extra-11-orakulum-pc-amd-rx7000' and extra != 'extra-11-orakulum-pc-amd-rx9000' and extra != 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz", hash = "sha256:0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d", size = 245115, upload-time = "2025-03-05T20:05:02.478Z" }
 wheels = [
@@ -192,20 +680,54 @@ version = "3.0.4"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz", hash = "sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6", size = 153777, upload-time = "2026-10-02T23:07:22.29Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/0d/f2/8f18e0b806eb13c1f8d07d917a720831ead54253a6dec011fbc78098a6f8/markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6a45c3d514f2436064db00d7fc8778d888f0236ebfed649b53d13a59e69ad51b", size = 24363, upload-time = "2026-10-02T23:04:53.895Z" },
     { url = "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581", size = 22985, upload-time = "2026-10-02T23:04:57.521Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/f8/bffee5e7d2a3deb59748a797650a48af7e672025cf641a79344a771ad106/markupsafe-3.0.4-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:9f098115c247e11d138ab83a28fa0323c77015007ea2df73ba5fd714dfefd67c", size = 23793, upload-time = "2026-10-02T23:04:59.686Z" },
     { url = "https://files.pythonhosted.org/packages/0c/fe/fb1e79be0fea60aa32602ebefc9c35a82bb42b4df157285ab7dfec12341a/markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:c9a7f43c0b202b334cc9184af09bb8f21d3a209e038efaf106936fb69e6b026e", size = 23048, upload-time = "2026-10-02T23:05:04.479Z" },
     { url = "https://files.pythonhosted.org/packages/3f/bf/62495e180b7000aaf30000fff849e933f74264638057176cf46852500adc/markupsafe-3.0.4-cp312-cp312-win_amd64.whl", hash = "sha256:11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7", size = 14303, upload-time = "2026-10-02T23:05:06.538Z" },
+    { url = "https://files.pythonhosted.org/packages/11/af/1a141081b905036ee904ec4bd945e1f70b4e1b32d33c4e59e8cf1d58b247/markupsafe-3.0.4-cp313-cp313-ios_13_0_arm64_iphoneos.whl", hash = "sha256:6bd9e1788e15bfcf6a9082de42e30387e7b85d211ab21e57a939bb8cfaaf8d96", size = 11583, upload-time = "2026-10-02T23:05:10.884Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/0a/a89385ae590232622a03e091805cff12f24fabe6c11e0e8bae096cece81c/markupsafe-3.0.4-cp313-cp313-ios_13_0_arm64_iphonesimulator.whl", hash = "sha256:5066b244f576f91afc8ee3ba029a89f99d39c79b1853fe9d39bea9f0afbec148", size = 11801, upload-time = "2026-10-02T23:05:11.913Z" },
     { url = "https://files.pythonhosted.org/packages/ed/85/ea548dc013962eb73653124bc595635fbf9e0fa41d1f181a967ccb784dfb/markupsafe-3.0.4-cp313-cp313-ios_13_0_x86_64_iphonesimulator.whl", hash = "sha256:7a83aa6e4805df46fed18e989d3d16f86ef60cb50bbc8d9ce3a6be89165fbf6e", size = 11443, upload-time = "2026-10-02T23:05:12.887Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/a5/28b76a7449eb702966b88bef599e2360b411fbb3afeee8fe560939be06ec/markupsafe-3.0.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7018d4af1cd272e847aa5917983ab5e83e4f6579f9dbfecd4a79c0ca80b144c2", size = 24395, upload-time = "2026-10-02T23:05:15.909Z" },
     { url = "https://files.pythonhosted.org/packages/63/e0/cec6865dfe88cb48fedd4b20aed6af5158e41092adcbf3e028bcc6ec2108/markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6", size = 23017, upload-time = "2026-10-02T23:05:19.286Z" },
+    { url = "https://files.pythonhosted.org/packages/a1/4f/ed476226d4fe46a09090a36025bf319296810028df55eb12f1253b540f3a/markupsafe-3.0.4-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:b8cd1f918b26fd7b1832ece557cc18f2d8747309ff8b3f0ef9d4250c5ad67a39", size = 23786, upload-time = "2026-10-02T23:05:21.576Z" },
     { url = "https://files.pythonhosted.org/packages/ab/5f/801ce02a02e7aee0f784b1ec7843026178f6adeb9c93ac67eb1992a9a84d/markupsafe-3.0.4-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17", size = 23076, upload-time = "2026-10-02T23:05:26.423Z" },
     { url = "https://files.pythonhosted.org/packages/6f/36/163da64de88a13db79214ef75fa041be7fa13bdb42261cf5b7484de14bfb/markupsafe-3.0.4-cp313-cp313-win_amd64.whl", hash = "sha256:1f1f9477e174582b0a1b583d60b66e1f2cf5d3fe12cee985e4aedf44766600e5", size = 14313, upload-time = "2026-10-02T23:05:28.749Z" },
+    { url = "https://files.pythonhosted.org/packages/17/8f/168ba80e532dd6a93f96f8f706f1ad41d7990b6e1aeedc1cc0d211a33497/markupsafe-3.0.4-cp314-cp314-ios_13_0_arm64_iphoneos.whl", hash = "sha256:8781a792a070cf2bd1b86d3aa943894115faaba6e88122a7bf32d62072742453", size = 11589, upload-time = "2026-10-02T23:05:33.251Z" },
+    { url = "https://files.pythonhosted.org/packages/32/b3/aa2c95a574d3af39403a469b295886eb9b6d448da568cbebb5a2cbfdc2e5/markupsafe-3.0.4-cp314-cp314-ios_13_0_arm64_iphonesimulator.whl", hash = "sha256:971a3bbb75d97ae4e2e8f7d4834236f86f85f0c85e04ab2e191db1123b04f80b", size = 11801, upload-time = "2026-10-02T23:05:34.315Z" },
     { url = "https://files.pythonhosted.org/packages/60/d0/34b810107d83840e768bf485de795893ebbae35b26ab061b487adfa0a692/markupsafe-3.0.4-cp314-cp314-ios_13_0_x86_64_iphonesimulator.whl", hash = "sha256:8909c2f1c6dd65e054ac4b573a91c8384d1492281e55d82d159d653f7a13adf6", size = 11447, upload-time = "2026-10-02T23:05:35.302Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/a8/73a81135e85ba66217f5af7facb03bbb386807e1a729ab64532e4c802652/markupsafe-3.0.4-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1caa2fa5a6184fb233153b35f654e6687bd555476f6170f29d8ee9be1a8b0af9", size = 24434, upload-time = "2026-10-02T23:05:38.407Z" },
     { url = "https://files.pythonhosted.org/packages/8f/db/d7282caf7ab03af44d5d6fdbaa019b35c7d7f1c90588b839c07cba640d6a/markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a8e9f292fcda89b324f2f5c91d13f1424a153e40fc2756f38ee23b15835ff300", size = 23049, upload-time = "2026-10-02T23:05:41.864Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/8a/84d3582fc1f0d5bd466cdf2eebf175e172158a6e70701aacec1de1b35430/markupsafe-3.0.4-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:8965520ac587c94a4ac48b729be3d8b8de00af39699b17585dfb599babe77977", size = 23846, upload-time = "2026-10-02T23:05:44.098Z" },
     { url = "https://files.pythonhosted.org/packages/b4/b0/b505e8a361ba557dbf3b3aa7331ea39b00d2022a26e925ff8463b9714bb3/markupsafe-3.0.4-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:0d9c47709875fdb321452056622e930c52afbc07a7d780762fbb8b4d91ce6fa4", size = 23081, upload-time = "2026-10-02T23:05:48.611Z" },
     { url = "https://files.pythonhosted.org/packages/80/f0/5792ff768a410f93ee3f84fc19345295ffc352d2c936b424cb37e514714c/markupsafe-3.0.4-cp314-cp314-win_amd64.whl", hash = "sha256:c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe", size = 14501, upload-time = "2026-10-02T23:05:50.788Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/51/4326c88a13c7b755657d44b4bb986f8c3d9843ecba7e22d98661d87f9a57/markupsafe-3.0.4-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e916035e3e9930cbdfdd10abf48861340221857f45509565898e012263f7b289", size = 25699, upload-time = "2026-10-02T23:05:55.15Z" },
     { url = "https://files.pythonhosted.org/packages/30/77/680998b54efdea06fc114565cd739b6d059f826a0279219b218dfa750d29/markupsafe-3.0.4-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b4a635a0487774f841cb1fb62e907e7195cc95bc761e053184b8acc3ceb20733", size = 23623, upload-time = "2026-10-02T23:05:58.557Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/c8/39eadc6c5b14c9c7679bfb98f4d4c6a97863b5beb91839aca4d2d6e16e55/markupsafe-3.0.4-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:8b5d563170ff8ba3181caa967c99a3c804d1dedb702c7cb93a6a7c32247da978", size = 24950, upload-time = "2026-10-02T23:06:01.289Z" },
     { url = "https://files.pythonhosted.org/packages/c6/61/ebda1307864b409e6b3115757a3d4a09cca46cfb6cc65191b5de226b424b/markupsafe-3.0.4-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:a9f54054101545a9a9cccefddf54316aa6e4491611fcbef9e91b3b6bebec04f6", size = 23668, upload-time = "2026-10-02T23:06:05.9Z" },
     { url = "https://files.pythonhosted.org/packages/0b/a3/768b560fcc4156685cb563d922b217810cfa7bc135773367f62f1f9d2078/markupsafe-3.0.4-cp314-cp314t-win_amd64.whl", hash = "sha256:a18f38cafc329bac5e3c2b96c765b4c96d3d103421ed22ab7988c1e3fce27464", size = 14526, upload-time = "2026-10-02T23:06:08.276Z" },
+]
+
+[[package]]
+name = "mkl"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-openmp", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "tbb", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/dc/51/3447e212ae3b09f3da7f0ae1b834aa452b8114cfffbb7a8f702715cb3706/mkl-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:eaab1875ce9f47ab3c66d5632cef06baf768c05781f2f28847bdbc4343500ed7", size = 221067932, upload-time = "2026-10-16T12:37:17.127Z" },
+    { url = "https://files.pythonhosted.org/packages/31/bc/0e8380d982d353bad1f01d4828830563e53d309eeb38d5be3d6f519d83cb/mkl-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:5f2c187f0dda47efa19c1922cb3c8815924b8e5ed1613d28a3a69ec2327d4045", size = 185172289, upload-time = "2026-10-16T12:33:55.113Z" },
+]
+
+[[package]]
+name = "modified-libfabric"
+version = "2.6.13"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ef/a5/42422c5493b33c0513af3da759374ed4ee6a9bf1481809e20aad30050d24/modified_libfabric-2.6.13-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:7d40b301de67864da2473635adf59ab3ab9b1b898daf90271686fcdc1d46ad9a", size = 6003215, upload-time = "2026-10-30T18:54:44.341Z" },
+    { url = "https://files.pythonhosted.org/packages/32/eb/f83fca177422c77296f9c127a959da225adf37220677fb7294f9ad1adda2/modified_libfabric-2.6.13-py2.py3-none-win_amd64.whl", hash = "sha256:f96bc2f1b33967d2d9941e88c450f564c0b0fa2cecb8e8ed3870739c5f49780e", size = 665638, upload-time = "2026-10-30T18:55:02.737Z" },
 ]
 
 [[package]]
@@ -232,17 +754,29 @@ version = "2.6.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz", hash = "sha256:6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f", size = 14162520, upload-time = "2026-12-28T19:13:55.893Z" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/0f/e9/208f0dc480b260bab2fd73c3f925a7a500f5b872b4852157eab50df5555e/numpy-2.6.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:15da4b65ce6dec765761d0c82586a3af717ea968b87b7bc7c1e86652245508e4", size = 15933251, upload-time = "2026-12-28T19:11:28.119Z" },
     { url = "https://files.pythonhosted.org/packages/5d/fe/d2987a3ed1ea262dd5aeaea3d2cfd3a9901d1abbb77b27ee024ce7135dd6/numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9c1737987e8ec612b39a357447e3a6a4d5dbb385b05aa234ea913b2dacd3ecf4", size = 16399483, upload-time = "2026-12-28T19:11:31.152Z" },
+    { url = "https://files.pythonhosted.org/packages/1c/cd/afebec536252e9edd4025155f001dd2a3837e974bf9eef1541a8e734fe41/numpy-2.6.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:b145e71093b5044c492e5f18f4cca740a975a2fd7a3b5ce79694a36c56850566", size = 17157304, upload-time = "2026-12-28T19:11:33.295Z" },
     { url = "https://files.pythonhosted.org/packages/85/aa/7ab22514ba10617fda9b2884e7613c381e15e63673b5a704a12bb8161cfe/numpy-2.6.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:aae96dddacdbe6c6fc5dafcff32120207bb0723e639a491b88cf55fd0943f28c", size = 17762915, upload-time = "2026-12-28T19:11:35.668Z" },
     { url = "https://files.pythonhosted.org/packages/ae/11/23aa5d640f133b5927b5a013c2b1f05952e12b9ecd35ddc10026864119c9/numpy-2.6.0-cp312-cp312-win_amd64.whl", hash = "sha256:ab5d5c7f89194f1d0dc7c3595ec2394e47e3ff2633d954393bf2a2de84e209e4", size = 14049458, upload-time = "2026-12-28T19:11:37.73Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/cd/b13333dcbdf610cdfb03f7d3f5d55adeff927c5f72e9d88c2cfc9ec2e278/numpy-2.6.0-cp313-cp313-ios_17_0_arm64_iphoneos.whl", hash = "sha256:49428a7209d24fcf63ab2c0ba47cc901033b4a064c92695710b7ff1e2382e29e", size = 5768109, upload-time = "2026-12-28T19:11:46.94Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/a0/343a2594737224443ec837d74c2b0f658373a6c9bd9f461e26e6a1b467c5/numpy-2.6.0-cp313-cp313-ios_17_0_arm64_iphonesimulator.whl", hash = "sha256:64570499eb643cecef1375c889a990f0a701e5f95eafe4c2340dec2f0bdc5d11", size = 5903755, upload-time = "2026-12-28T19:11:48.422Z" },
+    { url = "https://files.pythonhosted.org/packages/62/95/69b4fa4c4ff668252e0316d0153f0408f6a19f9cac2a23f0c7e2f0880638/numpy-2.6.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:aa39e36e7ec84a8b2d4a2d0abe2ef8ce8cf8f48ce9001109abc7dbe15f403563", size = 15925951, upload-time = "2026-12-28T19:11:58.535Z" },
     { url = "https://files.pythonhosted.org/packages/d5/7c/4ffcbb7484c0cfb386841ae4d40a63d3ac9dfd07c75f5ca3be5015306bcd/numpy-2.6.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f70aa880e06c55d07ad9b0575a524204309cbe16e19daf37c15e064e397f4e78", size = 16393354, upload-time = "2026-12-28T19:12:00.822Z" },
+    { url = "https://files.pythonhosted.org/packages/c1/38/8b3f334ad64c266bd85675711a9e0b2bcce138e6bb7aa36410084f0dafa6/numpy-2.6.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:0a25f7183f452c00cd64e4fc6fb6b9aa4d9ba559c4e84034af9e0c84084fd3ce", size = 17153516, upload-time = "2026-12-28T19:12:03.296Z" },
     { url = "https://files.pythonhosted.org/packages/72/04/f951502ada22fd484191333941da8815e4506f4c7746af2c2b88179aa28c/numpy-2.6.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:80c7b4beff0ed11fdef4eb9df2b64f7c0a84d369f945b91e516dcc5748aad0bf", size = 17755536, upload-time = "2026-12-28T19:12:05.65Z" },
     { url = "https://files.pythonhosted.org/packages/dd/8e/9fadd0a3e0d1b55537c201c2e7381366b1588a4e48f54dd99ae50d856232/numpy-2.6.0-cp313-cp313-win_amd64.whl", hash = "sha256:7fb5108428ca11eee17d8323ffaa75a9e3b27dcf5a24d59195eaecbbc7a7a6a3", size = 14041948, upload-time = "2026-12-28T19:12:07.888Z" },
+    { url = "https://files.pythonhosted.org/packages/36/a2/487867ea85f83b75d95af13a8881b657ff75fdfbc44a08abd406a68e49ba/numpy-2.6.0-cp314-cp314-ios_17_0_arm64_iphoneos.whl", hash = "sha256:e4ad42ca7d036fe89b4b55feb1125b155c5a8ad67a9f34a12909ae76f664de67", size = 5773981, upload-time = "2026-12-28T19:12:16.059Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/54/e31dc970d7b1b4f814fa5874d2218d0dfdf13d0a0203327613eacc0c84f0/numpy-2.6.0-cp314-cp314-ios_17_0_arm64_iphonesimulator.whl", hash = "sha256:29124ad002bc632217cb3ad0051339981c730f7efe1dfec0385222179c7c2b4b", size = 5910241, upload-time = "2026-12-28T19:12:17.594Z" },
+    { url = "https://files.pythonhosted.org/packages/42/a6/796f0f194a4d275c8044ea3e9002677395d441a7853a98d64c752e549046/numpy-2.6.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:06173679c7845830b4839f495f556175244b839af30ef1d73b7adce69b48fb0c", size = 15948916, upload-time = "2026-12-28T19:12:26.759Z" },
     { url = "https://files.pythonhosted.org/packages/00/45/c3eb639d9725fac8b7c9a3b349e654f3f7929b36e0d224337a8bd3c75373/numpy-2.6.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:36bd76d5de4638a9e9557e867de74853b309235e7fb4861a41ad8cc88b8c800a", size = 16397222, upload-time = "2026-12-28T19:12:28.907Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/cd/60ee17d8effed542f0bba0df5a071535f7f49751c26f61e1bcf152883fdd/numpy-2.6.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:de65b1666679fa12d027604dd5b5094b44213667ab25e960d140d1d373fa5ccf", size = 17174386, upload-time = "2026-12-28T19:12:31.221Z" },
     { url = "https://files.pythonhosted.org/packages/55/25/6aafb43bb4c96bd060c37e75bcb4755f5d5cf7b82694ea337a84d836fb91/numpy-2.6.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:270b3e850e76e7bd762f9ec51424b497c8bf9e2eba01caa1987b7706b7007792", size = 17759315, upload-time = "2026-12-28T19:12:33.647Z" },
     { url = "https://files.pythonhosted.org/packages/03/bb/0b255999cbec85fd50dbfcbc231f2a4c2ad074e5684621e172ecb3740c42/numpy-2.6.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl", hash = "sha256:25d2d483a1f15de63ea4a840f2ba0995bcf6e752a51394d67d3460632022a7fc", size = 5494273, upload-time = "2026-12-28T19:12:35.912Z" },
     { url = "https://files.pythonhosted.org/packages/48/1d/aeee1f52708337ff427aefb5b69e9eb32f78c03cae4bfdaa6c3740fe0d0a/numpy-2.6.0-cp314-cp314-win_amd64.whl", hash = "sha256:5b527e3b2b601d6c9cd38ff18bdc06c8a78f22d79f2c691044d0e21302c57774", size = 14277821, upload-time = "2026-12-28T19:12:37.65Z" },
+    { url = "https://files.pythonhosted.org/packages/47/88/c0de24378db0f09d7e2357dd6b1d8bf32aaed2b57b4db1c9cd0c2559a808/numpy-2.6.0-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1860d346be170f5c4c834eaea246fddd41462d942167896a9d41be17741c3ffd", size = 15993079, upload-time = "2026-12-28T19:12:47.329Z" },
     { url = "https://files.pythonhosted.org/packages/86/d7/63e5624829dda5636c033b49036a941e2bcb1f48bd82badcdc62402d28d3/numpy-2.6.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b2e31f6ffbd81178db38f70b5d3332b73d4be85e9a221dae5db5244ce99e6583", size = 16430327, upload-time = "2026-12-28T19:12:51.398Z" },
+    { url = "https://files.pythonhosted.org/packages/85/ba/c51d76bf804d7432a1d0c95bda5c7b97c2788d183a6b250cae40c1fbf632/numpy-2.6.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:c466b4864515a5d90dba8690e33f1a7e05599bf055e06042f61a4a634fed0983", size = 17225060, upload-time = "2026-12-28T19:12:53.884Z" },
     { url = "https://files.pythonhosted.org/packages/15/e4/815e1b4fe46dee6d6a2416238a306b613f66bf2d6201037e0e275493ec09/numpy-2.6.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:8ebfc8d0698c0ec88657ba4b495e8d0af35e9ee15cace9495135377eefde7dec", size = 17801740, upload-time = "2026-12-28T19:12:56.291Z" },
     { url = "https://files.pythonhosted.org/packages/40/42/106890ba7a0772839dbc6f4ae0f486fbe58014975b589cab276ec791d7a7/numpy-2.6.0-cp314-cp314t-win_amd64.whl", hash = "sha256:1948b8795098a73bba330feacd7f6deca5133499cbab4d5998d6b6fea4f73793", size = 14480611, upload-time = "2026-12-28T19:12:58.447Z" },
 ]
@@ -255,9 +789,11 @@ resolution-markers = [
     "platform_machine == 'AMD64' and sys_platform == 'win32'",
 ]
 dependencies = [
-    { name = "nvidia-cuda-nvrtc" },
+    { name = "nvidia-cuda-nvrtc", marker = "sys_platform == 'win32'" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/d0/a0/5cd9d4b08a8320f7ca150ee0d66c97e98092922e338336cb4b62da7500c3/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:4eb1472bf92b741e7cf24da7978dde251b58ddec2092d9f6a04f3623eb4e9a15", size = 513048232, upload-time = "2026-07-16T09:45:07.751Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/97/d483a41da34df5c88727c57319576967f6d7befba5028d70928d2999635e/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:a5917cb642cfb07f4a0231ee16aec7e2e0357d8cb8b1b78a0c9c68dba3e6afc7", size = 404870805, upload-time = "2026-07-16T09:46:05.62Z" },
     { url = "https://files.pythonhosted.org/packages/bc/0f/8982a363ab246d22876f3eb8baccce81f0da6304d39f86d63b67389c5457/nvidia_cublas-13.4.1.3-py3-none-win_amd64.whl", hash = "sha256:7e7f780caf07bde7b36b0d25bdad29e8ccbacfc4b75066907bdb601af1e6d4aa", size = 388920654, upload-time = "2026-07-16T10:05:36.737Z" },
 ]
 
@@ -267,11 +803,13 @@ version = "13.4.3.11"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'aarch64' and sys_platform == 'linux'",
 ]
 dependencies = [
-    { name = "nvidia-cuda-nvrtc" },
+    { name = "nvidia-cuda-nvrtc", marker = "sys_platform != 'win32'" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/87/a1/539b16c54e3f0d15e4739ac4e2855fe022b370d963dd1e3264992353e5d9/nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:6dcd22a3f6e7feaef1a22bfa98faa101c85673b4986926064f1c220437ea038e", size = 513053856, upload-time = "2026-10-28T16:04:38.534Z" },
     { url = "https://files.pythonhosted.org/packages/42/4c/88be5ab23a60197dce6c4af7098be80fde0bbd146186d4908e50cc5823ab/nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:56682374ec2a1c386b20308a834ebb346c438db29db143e6e75b70b1b0009eea", size = 404880902, upload-time = "2026-10-28T16:05:56.301Z" },
 ]
 
@@ -280,7 +818,9 @@ name = "nvidia-cuda-cccl"
 version = "13.3.5.0.6"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/81/dc/9a056ef9bd05c55ddaed3afce160702e4ce8303b9ec1b38066044c18dcd2/nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:6f30b8076b3e69951c459c94ae190bde51924b320076ebaec376d36848b4c76e", size = 4113650, upload-time = "2026-11-04T23:21:46.803Z" },
     { url = "https://files.pythonhosted.org/packages/a7/7e/4aa67cca14e0558b5a151a692f5ffe609930cdfc20d16c7a584de68424d4/nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d5230098fa2df5021e1a00c0c4eee41797671a91119d31e892463e5ccf3ee326", size = 4113651, upload-time = "2026-11-04T23:21:54.262Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/36/cda28cc973cc31c710d83256cc5b225922a04e3a361fa1a19c166206f805/nvidia_cuda_cccl-13.3.5.0.6-py3-none-win_amd64.whl", hash = "sha256:6e1f96b71d582171cebd9ae1d7ffbfc726e112a0a41aef77b9ead500aad7e0a2", size = 4113630, upload-time = "2026-11-04T23:34:33.947Z" },
 ]
 
 [[package]]
@@ -288,6 +828,7 @@ name = "nvidia-cuda-cupti"
 version = "13.2.86"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/e1/ab/52414925ea803a5f86b994ae97d951e5943ed27a6f1da4a5c4ac09e308af/nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_aarch64.whl", hash = "sha256:d9a5c133f73fcb9013f3ada0da6fb54d4117618d81f3f5a0419417ea6ee829d4", size = 11760263, upload-time = "2026-07-16T09:35:34.643Z" },
     { url = "https://files.pythonhosted.org/packages/b4/76/a10d9fb5d9a0e46d5f95e5520bd1b2d8ad22a9c0a09d2f8c20c5ee842a96/nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl", hash = "sha256:8fa29f15dd8336181f961764d9d95236fc6b931dd0c8fcf8cd70aab0c310b586", size = 11988600, upload-time = "2026-07-16T09:36:06.061Z" },
     { url = "https://files.pythonhosted.org/packages/fd/7a/7dadeb6faa141c07e608d9ed1dcb355c97b11b42f61106e41937e10da643/nvidia_cuda_cupti-13.2.86-py3-none-win_amd64.whl", hash = "sha256:10837e2910753a7726c0243aa113e2bd65c0edee6f6f3e097db1757a8eac2c9e", size = 8175943, upload-time = "2026-07-16T10:00:42.314Z" },
 ]
@@ -298,6 +839,7 @@ version = "13.2.86"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1e/39/c58835ec8392a91b8d7bad83760eafc3085f64788b722ec2b44a27b3ca3e/nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:8111c5130e967b78222ea2124145f8efe9ce201b752b2579a2513100a53be1c5", size = 47018468, upload-time = "2026-07-16T09:40:35.085Z" },
+    { url = "https://files.pythonhosted.org/packages/13/95/029e91026e1d378cba9fb2cdb62394bb15d06de7586bab73d76397df6b7f/nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1e5d7b411a2eb83f5c71c98d58133a763fc9fa86a4241ee320c5c4782d9ad1fd", size = 44755454, upload-time = "2026-07-16T09:39:59.909Z" },
     { url = "https://files.pythonhosted.org/packages/dd/4e/2a19f2aa79ffc822c0d2be7c161fcac5a8b43aebd554c79ff982bb44071e/nvidia_cuda_nvrtc-13.2.86-py3-none-win_amd64.whl", hash = "sha256:bf070582c2d8b03f681cea8d34a9de900d808607deb813a826ecb3a585606f9a", size = 40818138, upload-time = "2026-07-16T10:02:27.876Z" },
 ]
 
@@ -306,6 +848,7 @@ name = "nvidia-cuda-runtime"
 version = "13.2.86"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/89/d4/fa981071e3d9f29158ca16c69ee617831cd6df4dd47024149c16eec717f8/nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:37844957894bfdecf90243568d21a2cb251b66106915b71459a23c8e6ef2da69", size = 2341433, upload-time = "2026-07-16T09:33:00.116Z" },
     { url = "https://files.pythonhosted.org/packages/70/c6/8f8c5e893d183082ea78f973aebc7ebc845ee219d68bddac73b0f62490fe/nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:3498247680dfddce31bad102af7e3e26fc795342a3cac64722bb0fa95e7f60f0", size = 2323576, upload-time = "2026-07-16T09:33:28.652Z" },
     { url = "https://files.pythonhosted.org/packages/1f/7f/0849696e8ea074fd6c30864a235ab232683c71cb8e6a88186d48fc62120f/nvidia_cuda_runtime-13.2.86-py3-none-win_amd64.whl", hash = "sha256:b26f5dd86e67f0eb404ae679185e1c49fe546fa9a47b32dee31312f65ccfe764", size = 3154679, upload-time = "2026-07-16T10:00:09.778Z" },
 ]
@@ -315,10 +858,11 @@ name = "nvidia-cudnn-cu13"
 version = "9.28.1.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
-    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
+    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia')" },
+    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'win32' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia')" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/08/b2/e50ec98e7d746d194aafab84dfb5a49b29ba1934441ddc613833ea0bdac7/nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:759b6a4919951ed8ec603dec97b96f6a6396c8269b95b3d345526e2471fb433d", size = 597008823, upload-time = "2026-11-06T21:49:26.555Z" },
     { url = "https://files.pythonhosted.org/packages/ef/6f/94535c450d44a68ef0b43d7a5e54c0e5ecda2ca3db7daec5d54c8d94e0d8/nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:a54f205b1db1f2895d99f398754db1369816f0569dd459731f925635cf7b65ec", size = 516817937, upload-time = "2026-11-06T21:52:16.695Z" },
     { url = "https://files.pythonhosted.org/packages/48/9c/26e6bdd31c97c389aa565b49c916be0dec17dd61dad6cd33fee286d1b946/nvidia_cudnn_cu13-9.28.1.4-py3-none-win_amd64.whl", hash = "sha256:73d874c6bd8a1c75ca040228f77c4e163efe9bab3b65bd85914e2b7334ac68ee", size = 407065099, upload-time = "2026-11-06T21:55:30.291Z" },
 ]
@@ -331,6 +875,7 @@ dependencies = [
     { name = "nvidia-nvjitlink" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/8d/f650e6d527f9d22b5ded906c000eaebb037721c06d4ecd906df62f300979/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ed438568ae1088ba2c25789d10205d4104b8b140b7bd942e39a787947a0fb74", size = 218244742, upload-time = "2026-07-16T09:47:08.76Z" },
     { url = "https://files.pythonhosted.org/packages/41/28/868ed0c6ade5e6a75b25166b3cf191f4a2ff58ad618c1e40befb776c97c5/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:34da27fadf3979b0b042c43823f0530be8408b86df31ee0108e1ca0b621d4ef6", size = 218258101, upload-time = "2026-07-16T09:47:50.978Z" },
     { url = "https://files.pythonhosted.org/packages/b2/48/4a943a66093ec0e9e077bf584462d35d9feed297a76078a78582841985f2/nvidia_cufft-12.2.0.57-py3-none-win_amd64.whl", hash = "sha256:89b78b2b60d6ca1fb7dab7d1a4af135d69d586d18a216ca84e51db5901cd41d0", size = 217463602, upload-time = "2026-07-16T10:06:13.575Z" },
 ]
@@ -340,6 +885,7 @@ name = "nvidia-cufile"
 version = "1.17.1.22"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/fe/fd/4b4157512a131a51e1514d40d0199b1c5b7b10c6856db274ff22e5fe15be/nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:bec33d7f1f12691dce330275246587569c2ed90b1ce43b0f94b3e1ce9268744b", size = 1226736, upload-time = "2026-04-13T09:52:40.142Z" },
     { url = "https://files.pythonhosted.org/packages/23/c5/661a73a9042fc5f81cdd5fe6e89f4170b3b33f7962e709987e2b5e5f1381/nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:87feaf8c3ad20d3d03a01933181801ff6892bace5c8f0b1e4b48f319d3e62d36", size = 1387670, upload-time = "2026-04-13T09:52:57.783Z" },
 ]
 
@@ -348,6 +894,8 @@ name = "nvidia-curand"
 version = "10.4.2.66"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/18/d1/c34def6ae1bb7276cea19e2bcba8a0bb08db8ddbf4fa71f7fd30ab6442f4/nvidia_curand-10.4.2.66-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:cb61a0bb7e7a7446b25bf5ff93aa560009dd738b48ed52f57ae764a4cae37381", size = 62415161, upload-time = "2026-07-16T09:49:12.804Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/ca/9701cd19be422d6c1e1a1473c89b20c88c97a53be9cda3afd9627b482427/nvidia_curand-10.4.2.66-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:9bb3796a2f6223454b2e326e3d7572c1500cfa4d629de827676b4eeecd30ab0c", size = 59954122, upload-time = "2026-07-16T09:49:35.277Z" },
     { url = "https://files.pythonhosted.org/packages/14/e4/523ea56942c34395f2bafea23c734785d7f7f52680e4fe6b0103404f09a5/nvidia_curand-10.4.2.66-py3-none-win_amd64.whl", hash = "sha256:d74b0afb1da0d78c777b11141d2d539dc224126eb6f5b2fe9c1746aa45630460", size = 55524944, upload-time = "2026-07-16T10:06:46.655Z" },
 ]
 
@@ -356,12 +904,13 @@ name = "nvidia-cusolver"
 version = "12.2.0.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
-    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
+    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia')" },
+    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'win32' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia')" },
     { name = "nvidia-cusparse" },
     { name = "nvidia-nvjitlink" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/df/9e6b603f1d64040ce3e076e9bce1b78e2d588d0aabc9783f351cecd861ab/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8be097fca28de6be0990ab216ee9b804dd51077e1d1d83acf6c9850650bdc64d", size = 250383075, upload-time = "2026-07-16T09:50:16.355Z" },
     { url = "https://files.pythonhosted.org/packages/e4/a4/90f7ade9992190788658c3c285f196fdb9bcc3a5bb93a325c245121d22fd/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:fab5778f6769947389a1a6abc07e635576825a08c0ffc68c3ae7f1392c794b42", size = 227913465, upload-time = "2026-07-16T09:50:56.976Z" },
     { url = "https://files.pythonhosted.org/packages/02/12/c5c52523ec7970b193837b79f4b892122c24dc5ee5a6b1fae26dae1a31ca/nvidia_cusolver-12.2.0.11-py3-none-win_amd64.whl", hash = "sha256:364511c9974ef1fcde2ca197caebfe0994ece2cb33bc27117eeb88b8cee5c46d", size = 217690140, upload-time = "2026-07-16T10:07:33.457Z" },
 ]
@@ -374,6 +923,7 @@ dependencies = [
     { name = "nvidia-nvjitlink" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/35/abbd278fb6d039fcfb5175efa10a21007a11878bec59920d84854b47d766/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:597eff2cd83e3ab1d1e3a0dce9c9c879d77cf64ec2659bfdb5af6a5d02e7aaa9", size = 169043093, upload-time = "2026-07-16T09:51:37.058Z" },
     { url = "https://files.pythonhosted.org/packages/bc/46/3a9700cc13f30c9279af9a862363535c814fa27597199b21fd93cad66237/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:25907c75e4db1581685f06f61cc6cdecc04611765516a52373e0a18ebd69fa00", size = 150999307, upload-time = "2026-07-16T09:52:17.727Z" },
     { url = "https://files.pythonhosted.org/packages/2c/28/355676e73dd07d1a41cc33904a8b4fbb22b6fe97662e5ec47c535fe7e9e3/nvidia_cusparse-12.7.10.12-py3-none-win_amd64.whl", hash = "sha256:6b1e82056a0865c5b4f5da6adbebb15244e9a2b8aeea0838a9cf725e16523c53", size = 149276551, upload-time = "2026-07-16T10:08:16.871Z" },
 ]
@@ -383,6 +933,7 @@ name = "nvidia-cusparselt-cu13"
 version = "0.8.1.post1"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/06/e8/ac5f838daf0c563a1ee988a76f0184cf91c87f89fe41de4de297379e8e16/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:a09083b10c1290385107431c834d623580ff53df7dd5acd9b25f724e67fba8bf", size = 221051407, upload-time = "2026-10-21T18:26:07.391Z" },
     { url = "https://files.pythonhosted.org/packages/eb/4d/84149aecfc0cc3c448e09494ba1a71b1667f3dc4179c79834a3c708046aa/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:0dd8522d704f8181f5fa60b14e350495096bc53990749b7685e82262ac53b48c", size = 170148641, upload-time = "2026-10-21T18:26:41.087Z" },
     { url = "https://files.pythonhosted.org/packages/b9/bd/c0841080fff5a356a16b553c3c2db2db50e69573add84ddf2f6bfccc1536/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-win_amd64.whl", hash = "sha256:5b226f9048b1c3c0c91f11fb7733721b611ff5c4d77b7ee6c578ec12a238cfd9", size = 156885164, upload-time = "2026-10-21T18:27:12.665Z" },
 ]
@@ -392,6 +943,7 @@ name = "nvidia-nccl-cu13"
 version = "2.32.3"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/58/0a/c29c302036a06d27dd732588f3fd8ee89b1f7b0087e38c668ae7be8ff7b2/nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:a5bee92b2f4af218c109f8d221c3c9adcc752b94ae0ffcb0ed5abf9341a7724c", size = 305107282, upload-time = "2026-09-22T08:30:28.048Z" },
     { url = "https://files.pythonhosted.org/packages/5b/29/6b277e63c92d91f9cb4d1a3a554e148983de39d54baa652bb52c798af78e/nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:1459723080ac889d73a26edfa3e04383a7928ab31ac8f0ec43b3ea9548b04ff3", size = 305100071, upload-time = "2026-09-22T08:30:53.705Z" },
 ]
 
@@ -401,6 +953,7 @@ version = "13.5.79"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b6/09/fe593f429d7ebd80c48f62c2f15b8d73020dff8323e7894aa6daec09653a/nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:a5921ccc7a3b110952e60bfac6b4886d296f526d51c07beeef7e51113651dcf0", size = 47296552, upload-time = "2026-12-07T17:12:23.274Z" },
+    { url = "https://files.pythonhosted.org/packages/69/57/9be4751dc799ad3ef9a21b8da87a6885b309941b3e87e84123688b546efb/nvidia_nvjitlink-13.5.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:65e301e7ebdad11a93179582067b56fda847f6c180471d2078817ecd6c7fbfe9", size = 46357649, upload-time = "2026-12-07T17:12:14.046Z" },
     { url = "https://files.pythonhosted.org/packages/8c/e0/386cbba6ed9cf24475c44c4e85275c5e3c07fdc7a398c5dc6468cacadb39/nvidia_nvjitlink-13.5.79-py3-none-win_amd64.whl", hash = "sha256:999db16f69b485ca0ce1c81fbdd28a308137662d8f6585790ab75b49510c83b8", size = 42267627, upload-time = "2026-12-07T17:17:07.146Z" },
 ]
 
@@ -409,9 +962,10 @@ name = "nvidia-nvshmem-cu13"
 version = "3.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-cccl" },
+    { name = "nvidia-cuda-cccl", marker = "sys_platform != 'win32'" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/49/a3/a17ee2e50d4cdf0a18716d8ded8be8248430f768c87f6807d431681645c2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8120175024f52a64323cfc5d645e95ac7345f1ee243a998d140ce19163285294", size = 181881399, upload-time = "2026-09-22T19:28:14.298Z" },
     { url = "https://files.pythonhosted.org/packages/74/5d/674525ba89232e9f7ae71f393ee97a7855e82728099ebda4c377901300e2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:81a4d1f666543e6d34df6d2ff940c7da1435e34e186aab6f3c2b48861b64ef38", size = 182092449, upload-time = "2026-09-22T19:29:13.847Z" },
 ]
 
@@ -421,17 +975,201 @@ version = "13.2.86"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/ee/16bde09927e7ffacd50b117cd7d1dc764d145f03249fc41fdf6dfba3301f/nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:968ce72baee2a01791c7d3254000eac81f24677b0b91c62d21b449a1f309c245", size = 153463, upload-time = "2026-07-16T09:41:23.242Z" },
+    { url = "https://files.pythonhosted.org/packages/52/5f/74e2d29240de30a971d59ca20f4a3c4f2720cd49752809eeb4177d385c2c/nvidia_nvtx-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1c6ae1be92fba569dd271f7b9b3056f99f5642726dc6c53d1b93ae4110c398fb", size = 154292, upload-time = "2026-07-16T09:40:53.791Z" },
     { url = "https://files.pythonhosted.org/packages/df/b3/00239b7a93d2f44dabce1c2b5579d275e83678d6699727ec43de427523ac/nvidia_nvtx-13.2.86-py3-none-win_amd64.whl", hash = "sha256:7f3f430a87bb1e2db3371832d21a5c1efcf77bef7cacfd772fd71649e121cd58", size = 142533, upload-time = "2026-07-16T10:03:02.777Z" },
 ]
 
 [[package]]
+name = "oneccl"
+version = "2022.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-sycl-rt", marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+    { name = "modified-libfabric", marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9a/01/cd024fe0e3263ac753ccfbd66c20710e4e53d092b9f7b846c640483d8404/oneccl-2022.2.1-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:30e30d6c1486f12392e3833989a1cf98929b4f0b0cf52e5be6540c3a6404dc3e", size = 92213539, upload-time = "2026-10-30T19:04:16.231Z" },
+]
+
+[[package]]
+name = "oneccl-devel"
+version = "2022.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "oneccl", marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/78/20/766982a976378649a85972a451970898de584523c7f6a933f08d1e07d8cb/oneccl_devel-2022.2.1-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:34ae39ae884fcdb274a38cfa5eea92056d1d241fba527b94008e058ab29b071a", size = 32089365, upload-time = "2026-10-30T19:04:10.008Z" },
+]
+
+[[package]]
+name = "onemkl-license"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/61/fb/0e80b495cd359d737d1a6b427387ea5f9af54d6444e6d8306330076b8c0b/onemkl_license-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:971d94a133e2f10184a3be19604d7150de92b8b4631182e28eccd9c573e8a06f", size = 54912, upload-time = "2026-10-16T12:34:16.975Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-blas"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-opencl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "mkl", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7f/d9/e18a72511338885b2a2a9345adfdaf527f8b3587687e1dd3ec1c41881956/onemkl_sycl_blas-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:d4b2fd07f652f8000bdd4c0d57d7fe1f40fd115952eee8188235a9deb7949387", size = 21892662, upload-time = "2026-10-16T12:37:39.736Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/56/b4eac0cd80e010b84aee6435b4d92697836c9d3e3e71a91bed52d44ccd83/onemkl_sycl_blas-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:a5de37bfec344e819a325ac3fd508fe19d98bd64bf5f24ffafae42ad094127b0", size = 16810310, upload-time = "2026-10-16T12:34:19.059Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-dft"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-opencl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "mkl", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c8/37/4f16ceff75a3163fbed298ecd8d4a8ea16217f99f819cad1cc7fa1ca9f90/onemkl_sycl_dft-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:2cb6760c7f3d2e6141e31b326a8cfa43c76c1feaf98cfc51570f92efbf61d03a", size = 6678740, upload-time = "2026-10-16T12:37:44.503Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/77/4e08d81675ca10dc2ff04449b28929f15bb560943230001b5e40db562d15/onemkl_sycl_dft-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:9f7d713524d899dc35d0cd833e32d7685ed4165ec76ac187c056994b2c00c3ca", size = 5992495, upload-time = "2026-10-16T12:34:23.773Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-lapack"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-opencl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "mkl", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "onemkl-sycl-blas", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/dc/b4/ba5c7dfa03c3370b59de66a16dd45e112db401f57a7c304708be80aa5a86/onemkl_sycl_lapack-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:7f74f2d24f363b605358f1734dbe6cf48f4d631e31054c056b1811e5903b8803", size = 8539249, upload-time = "2026-10-16T12:37:50.51Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/d9/16bd46224555901d75ce38d5318fcdbcc02e1106cfb2a82013d86e9823ff/onemkl_sycl_lapack-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:cdd3195d09328c17d0cf6015b184cfa9186c0c3482b02bd2aa21cbb121c9c036", size = 6612846, upload-time = "2026-10-16T12:34:27.828Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-rng"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-opencl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "mkl", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/30/a0/47fe81b9b4313c899caecde1bae36f46ca78f88c02b73d1d7f3338acf168/onemkl_sycl_rng-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:90e0954cba620210733a4f7434ee6cf007c3592cd678bb07828a300451b1d5ba", size = 23571858, upload-time = "2026-10-16T12:37:53.771Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/f8/8661b7354ba3db997d80a6a938aa5e05dbed971253512a3f97e339739a3c/onemkl_sycl_rng-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:8cf1c4979a37f7affa098b811258efb5770c2fb49806c38d98a0c25c00fd0473", size = 15512929, upload-time = "2026-10-16T12:34:30.316Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-sparse"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-opencl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "mkl", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "onemkl-sycl-blas", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5e/4c/ea7fc29ac0e94bf7a7c903802af2ad0e073795c03789334e732ef26a74db/onemkl_sycl_sparse-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:b471c3d56b214295f320af52923a8c6b87769b2ad0d727e0a925890fdf95b9bb", size = 22250644, upload-time = "2026-10-16T12:37:57.312Z" },
+    { url = "https://files.pythonhosted.org/packages/18/04/08b4aa972608f1484ef4cd4c63d27e6c3bcbc65c8790ce097f2c826dc27a/onemkl_sycl_sparse-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:1d892afb7b043945907cb666fcc9e7243439a6281ae084fc9267a6cb1ba348eb", size = 16823738, upload-time = "2026-10-16T12:34:33.509Z" },
+]
+
+[[package]]
 name = "orakulum-pc"
-version = "1.2.0"
+version = "1.3.0"
 source = { virtual = "." }
 dependencies = [
     { name = "cryptography" },
     { name = "numpy" },
-    { name = "torch" },
+]
+
+[package.optional-dependencies]
+amd-rx6000 = [
+    { name = "amd-torch-device-gfx1030", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1031", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1032", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1033", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1034", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1035", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1036", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-bootstrap", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-core", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1030", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1031", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1032", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1033", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1034", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1035", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1036", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "triton", version = "3.9.0+git0a6e13e6.rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+]
+amd-rx7000 = [
+    { name = "amd-torch-device-gfx1100", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1101", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1102", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1103", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx110x", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-bootstrap", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-core", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1100", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1101", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1102", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1103", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "triton", version = "3.9.0+git0a6e13e6.rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+]
+amd-rx9000 = [
+    { name = "amd-torch-device-gfx12-0", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1200", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1201", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-bootstrap", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-core", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1200", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1201", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "triton", version = "3.9.0+git0a6e13e6.rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+]
+amd-ryzenai = [
+    { name = "amd-torch-device-gfx1150", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1151", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1152", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx1153", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "amd-torch-device-gfx115x", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-bootstrap", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-core", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1150", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1151", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1152", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-device-gfx1153", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "triton", version = "3.9.0+git0a6e13e6.rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+]
+cpu = [
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" } },
+]
+intel = [
+    { name = "torch", version = "2.16.0+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" }, marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "triton-xpu", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+nvidia = [
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" } },
 ]
 
 [package.dev-dependencies]
@@ -441,10 +1179,75 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "amd-torch-device-gfx1030", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "amd-torch-device-gfx1031", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "amd-torch-device-gfx1032", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "amd-torch-device-gfx1033", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "amd-torch-device-gfx1034", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "amd-torch-device-gfx1035", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "amd-torch-device-gfx1036", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "amd-torch-device-gfx1100", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "amd-torch-device-gfx1101", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "amd-torch-device-gfx1102", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "amd-torch-device-gfx1103", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "amd-torch-device-gfx110x", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "amd-torch-device-gfx1150", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "amd-torch-device-gfx1151", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "amd-torch-device-gfx1152", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "amd-torch-device-gfx1153", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "amd-torch-device-gfx115x", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "amd-torch-device-gfx12-0", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "amd-torch-device-gfx1200", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "amd-torch-device-gfx1201", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
     { name = "cryptography", specifier = ">=45" },
     { name = "numpy", specifier = ">=2.1" },
-    { name = "torch", specifier = "==2.16.0", index = "https://download.pytorch.org/whl/cu132" },
+    { name = "rocm", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "rocm", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "rocm", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "rocm-bootstrap", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-bootstrap", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "rocm-bootstrap", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "rocm-bootstrap", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "rocm-sdk-core", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-core", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "rocm-sdk-core", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "rocm-sdk-core", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "rocm-sdk-device-gfx1030", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-device-gfx1031", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-device-gfx1032", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-device-gfx1033", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-device-gfx1034", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-device-gfx1035", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-device-gfx1036", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-device-gfx1100", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "rocm-sdk-device-gfx1101", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "rocm-sdk-device-gfx1102", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "rocm-sdk-device-gfx1103", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "rocm-sdk-device-gfx1150", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "rocm-sdk-device-gfx1151", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "rocm-sdk-device-gfx1152", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "rocm-sdk-device-gfx1153", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "rocm-sdk-device-gfx1200", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "rocm-sdk-device-gfx1201", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "rocm-sdk-libraries", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "rocm-sdk-libraries", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "rocm-sdk-libraries", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "rocm-sdk-libraries", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "torch", marker = "platform_machine != 'aarch64' and extra == 'amd-rx6000'", specifier = "==2.15.0+rocm10.2.0", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "torch", marker = "platform_machine != 'aarch64' and extra == 'amd-rx7000'", specifier = "==2.15.0+rocm10.2.0", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "torch", marker = "platform_machine != 'aarch64' and extra == 'amd-rx9000'", specifier = "==2.15.0+rocm10.2.0", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "torch", marker = "platform_machine != 'aarch64' and extra == 'amd-ryzenai'", specifier = "==2.15.0+rocm10.2.0", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "torch", marker = "platform_machine != 'aarch64' and extra == 'intel'", specifier = "==2.16.0", index = "https://download.pytorch.org/whl/xpu", conflict = { package = "orakulum-pc", extra = "intel" } },
+    { name = "torch", marker = "extra == 'cpu'", specifier = "==2.16.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "orakulum-pc", extra = "cpu" } },
+    { name = "torch", marker = "extra == 'nvidia'", specifier = "==2.16.0", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "orakulum-pc", extra = "nvidia" } },
+    { name = "triton", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'amd-rx6000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx6000" } },
+    { name = "triton", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'amd-rx7000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx7000" } },
+    { name = "triton", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'amd-rx9000'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-rx9000" } },
+    { name = "triton", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'amd-ryzenai'", index = "https://stable.repo.amd.com/rocm/whl-next", conflict = { package = "orakulum-pc", extra = "amd-ryzenai" } },
+    { name = "triton-xpu", marker = "platform_machine != 'aarch64' and extra == 'intel'", index = "https://download.pytorch.org/whl/xpu", conflict = { package = "orakulum-pc", extra = "intel" } },
 ]
+provides-extras = ["nvidia", "intel", "cpu", "amd-rx6000", "amd-rx7000", "amd-ryzenai", "amd-rx9000"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest" }]
@@ -477,6 +1280,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pyelftools"
+version = "0.33"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/a3/11/767522582afab1b884d277de0e6e011640cb9d7292a38694b4b1a1df1ae8/pyelftools-0.33.tar.gz", hash = "sha256:660d82dcbeb8e83d1702bd97f223f761625da06111c0cc988eac6b8ab0c1b61f", size = 15068655, upload-time = "2026-05-29T12:56:22.553Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/46/2a/f9697576603dae937727827505a6126a066affb227034e77e6f9068910da/pyelftools-0.33-py3-none-any.whl", hash = "sha256:f215ad5f47d3f1373a21496a6c9e0707c622840d0622f23ff7ce08678b020036", size = 201178, upload-time = "2026-05-29T12:56:20.587Z" },
+]
+
+[[package]]
 name = "pygments"
 version = "2.21.1"
 source = { registry = "https://pypi.org/simple" }
@@ -490,7 +1302,7 @@ name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia')" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -499,6 +1311,259 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
+]
+
+[[package]]
+name = "pyzes"
+version = "0.1.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/3b/8e/13937881d765affa0d7194fe424cd8cccd848dfd0c8099c0814f57d44743/pyzes-0.1.3.tar.gz", hash = "sha256:e9c617096551beb2cec0cd8714ccc641c39ea3fe2ff41575234c218e9bd5f874", size = 33743, upload-time = "2026-10-13T14:39:07.247Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e3/96/90c5794cb26d046b3c0958551117ab7305cac9b61140f096d2289066269e/pyzes-0.1.3-py3-none-any.whl", hash = "sha256:61e3f45d85f97e11de5a6714d29f1813fe9454cd650a10f600eb61de6dbdc518", size = 31247, upload-time = "2026-10-13T14:39:06.271Z" },
+]
+
+[[package]]
+name = "rocm"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-core", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+sdist = { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm/rocm-10.2.0.tar.gz" }
+
+[package.optional-dependencies]
+libraries = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+
+[[package]]
+name = "rocm-bootstrap"
+version = "0.3.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-bootstrap/rocm_bootstrap-0.3.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-core"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-core/rocm_sdk_core-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-core/rocm_sdk_core-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1030"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1030/rocm_sdk_device_gfx1030-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1030/rocm_sdk_device_gfx1030-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1031"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1031/rocm_sdk_device_gfx1031-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1031/rocm_sdk_device_gfx1031-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1032"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1032/rocm_sdk_device_gfx1032-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1032/rocm_sdk_device_gfx1032-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1033"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1033/rocm_sdk_device_gfx1033-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1033/rocm_sdk_device_gfx1033-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1034"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1034/rocm_sdk_device_gfx1034-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1034/rocm_sdk_device_gfx1034-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1035"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1035/rocm_sdk_device_gfx1035-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1035/rocm_sdk_device_gfx1035-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1036"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1036/rocm_sdk_device_gfx1036-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1036/rocm_sdk_device_gfx1036-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1100"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1100/rocm_sdk_device_gfx1100-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1100/rocm_sdk_device_gfx1100-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1101"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1101/rocm_sdk_device_gfx1101-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1101/rocm_sdk_device_gfx1101-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1102"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1102/rocm_sdk_device_gfx1102-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1102/rocm_sdk_device_gfx1102-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1103"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1103/rocm_sdk_device_gfx1103-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1103/rocm_sdk_device_gfx1103-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1150"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1150/rocm_sdk_device_gfx1150-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1150/rocm_sdk_device_gfx1150-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1151"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1151/rocm_sdk_device_gfx1151-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1151/rocm_sdk_device_gfx1151-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1152"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1152/rocm_sdk_device_gfx1152-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1152/rocm_sdk_device_gfx1152-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1153"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1153/rocm_sdk_device_gfx1153-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1153/rocm_sdk_device_gfx1153-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1200"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1200/rocm_sdk_device_gfx1200-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1200/rocm_sdk_device_gfx1200-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-device-gfx1201"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+dependencies = [
+    { name = "rocm-sdk-libraries", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1201/rocm_sdk_device_gfx1201-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1201/rocm_sdk_device_gfx1201-10.2.0-py3-none-win_amd64.whl" },
+]
+
+[[package]]
+name = "rocm-sdk-libraries"
+version = "10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.2.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.2.0-py3-none-win_amd64.whl" },
 ]
 
 [[package]]
@@ -515,7 +1580,7 @@ name = "sympy"
 version = "1.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "mpmath" },
+    { name = "mpmath", marker = "(platform_machine != 'x86_64' and sys_platform != 'win32' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-cpu') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine == 'x86_64' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine == 'x86_64' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx6000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (sys_platform == 'win32' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (sys_platform == 'win32' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (extra != 'extra-11-orakulum-pc-amd-rx6000' and extra != 'extra-11-orakulum-pc-amd-rx7000' and extra != 'extra-11-orakulum-pc-amd-rx9000' and extra != 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/83/d3/803453b36afefb7c2bb238361cd4ae6125a569b4db67cd9e79846ba2d68c/sympy-1.14.0.tar.gz", hash = "sha256:d3d3fe8df1e5a0b42f0e7bdf50541697dbe7d23746e894990c030e2b05e72517", size = 7793921, upload-time = "2025-04-27T18:05:01.611Z" }
 wheels = [
@@ -523,14 +1588,102 @@ wheels = [
 ]
 
 [[package]]
+name = "tbb"
+version = "2023.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tcmlib", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/59/fd/8ca476c7b2513b1e64e08d3f5404c8ed19b34d0213000b5e23b3a91676c2/tbb-2023.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:7d80615b6e970f11671fa05b6eaa9483ac864fbfe525ac280271a78b37870b7c", size = 6864088, upload-time = "2026-10-16T12:38:06.333Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/41/2aeac799ab57e81898c8cc24f503fe301e12f19758bb1fe34d522764d3bb/tbb-2023.2.0-py3-none-win_amd64.whl", hash = "sha256:b39121cbdaff350fc61a448766cbb26807c523491d66e364838c9feeb3c6a0eb", size = 430857, upload-time = "2026-10-16T12:34:41.635Z" },
+]
+
+[[package]]
+name = "tcmlib"
+version = "1.6.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a4/95/d2616129c971d989c1f5ec2ea697a6885165570c69d9fa50bfbde8195d26/tcmlib-1.6.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:46c2491988bfd18c4733eeb08aca6a386706a497b92cc51d155f37ddea003c14", size = 2802717, upload-time = "2026-10-16T12:38:19.821Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/a5/996458475dcc65f20ec20c0e3d4bbc175c87750ff9bb703908c373b2497a/tcmlib-1.6.0-py2.py3-none-win_amd64.whl", hash = "sha256:7f65c0a6d56f2b1383b3022e873175f5025db00a5c7d0aaeb019300c25f5d482", size = 371933, upload-time = "2026-10-16T12:34:53.372Z" },
+]
+
+[[package]]
+name = "torch"
+version = "2.15.0+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+resolution-markers = [
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+dependencies = [
+    { name = "filelock", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "fsspec", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "jinja2", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "networkx", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "rocm", extra = ["libraries"], marker = "(platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine == 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (platform_machine != 'x86_64' and extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx6000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra != 'extra-11-orakulum-pc-amd-rx6000' and extra != 'extra-11-orakulum-pc-amd-rx7000' and extra != 'extra-11-orakulum-pc-amd-rx9000' and extra != 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra != 'extra-11-orakulum-pc-amd-rx6000' and extra != 'extra-11-orakulum-pc-amd-rx7000' and extra != 'extra-11-orakulum-pc-amd-rx9000' and extra != 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia') or (extra != 'extra-11-orakulum-pc-amd-rx6000' and extra != 'extra-11-orakulum-pc-amd-rx7000' and extra != 'extra-11-orakulum-pc-amd-rx9000' and extra != 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia')" },
+    { name = "rocm-bootstrap", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "setuptools", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "sympy", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "triton", version = "3.9.0+git0a6e13e6.rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }, marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+    { name = "typing-extensions", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp312-cp312-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp313-cp313-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+]
+
+[[package]]
+name = "torch"
+version = "2.16.0+cpu"
+source = { registry = "https://download.pytorch.org/whl/cpu" }
+resolution-markers = [
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'aarch64' and sys_platform == 'linux'",
+]
+dependencies = [
+    { name = "filelock" },
+    { name = "fsspec" },
+    { name = "jinja2" },
+    { name = "networkx" },
+    { name = "setuptools" },
+    { name = "sympy" },
+    { name = "typing-extensions" },
+]
+wheels = [
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:674cea895e38e9fe44baeb95554083576266e5a3aaa8edf67d2b1d89439dc03e", upload-time = "2026-12-16T14:41:26Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:3fbb45061f100b1ecc181ae0f4cae84f485569b51b59d069dff1127e2afb199e", upload-time = "2026-12-16T14:42:17Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-win_amd64.whl", hash = "sha256:3ad05a0f6755d26f741ef6433f69e3ce22a7ccb8e2a8a9ec96d1900fa0c49be8", upload-time = "2026-12-16T14:42:30Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:27964b900af9d6ef46fef0f88d33539d81eefb1c01baab9b0b5cb7f93f122d96", upload-time = "2026-12-16T14:42:50Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:fc57e4c0ab24a187090e631e778c9519cdd3ed2ebf8950444e3daa8648ee2595", upload-time = "2026-12-16T14:42:59Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-win_amd64.whl", hash = "sha256:ab73394017443d418755507c4a14558c4e3f8814ca15595448c4a75249cf9a30", upload-time = "2026-12-16T14:43:07Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:ff0b448062684d18dbe56ef1319f9e55d32b3a86ade27a6e9faf71f9aec4c1de", upload-time = "2026-12-16T14:43:24Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e", upload-time = "2026-12-16T14:43:33Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-win_amd64.whl", hash = "sha256:9f6367139829bbc793ad814c86b9c40b57770ebc2922039e5a98a870ac589ba1", upload-time = "2026-12-16T14:43:41Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:82e0f98c2198fa8d990853f7c7221ca30c7ff764221d3b68329c6b8aff088a17", upload-time = "2026-12-16T14:43:55Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:3a59926c1cc0cb84237056029925db137c1ce586d87e982f6a5d379fe4e6b8e5", upload-time = "2026-12-16T14:44:04Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-win_amd64.whl", hash = "sha256:27ca9649527851133795d4c59ee0ad0124bdbd71b945772ccbe94f9527654d7a", upload-time = "2026-12-16T14:44:12Z" },
+]
+
+[[package]]
 name = "torch"
 version = "2.16.0+cu132"
 source = { registry = "https://download.pytorch.org/whl/cu132" }
+resolution-markers = [
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'aarch64' and sys_platform == 'linux'",
+]
 dependencies = [
     { name = "cuda-bindings", marker = "sys_platform != 'win32'" },
     { name = "cuda-pathfinder", marker = "sys_platform == 'win32'" },
-    { name = "cuda-toolkit", extra = ["cublas", "curand", "cusolver"], marker = "sys_platform == 'win32'" },
-    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"] },
+    { name = "cuda-toolkit", extra = ["cublas", "curand", "cusolver"], marker = "(sys_platform == 'win32' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-nvidia') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia')" },
+    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx7000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx6000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-rx9000') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx7000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-amd-ryzenai') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-rx9000' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-cpu') or (extra == 'extra-11-orakulum-pc-amd-ryzenai' and extra == 'extra-11-orakulum-pc-intel') or (extra == 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-intel') or (extra != 'extra-11-orakulum-pc-intel' and extra == 'extra-11-orakulum-pc-nvidia') or (extra != 'extra-11-orakulum-pc-amd-rx6000' and extra != 'extra-11-orakulum-pc-amd-rx7000' and extra != 'extra-11-orakulum-pc-amd-rx9000' and extra != 'extra-11-orakulum-pc-amd-ryzenai' and extra != 'extra-11-orakulum-pc-cpu' and extra == 'extra-11-orakulum-pc-nvidia')" },
     { name = "filelock" },
     { name = "fsspec" },
     { name = "jinja2" },
@@ -543,27 +1696,115 @@ dependencies = [
     { name = "nvidia-nvshmem-cu13", marker = "sys_platform != 'win32'" },
     { name = "setuptools" },
     { name = "sympy" },
-    { name = "triton", marker = "sys_platform != 'win32'" },
+    { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
     { name = "typing-extensions" },
 ]
 wheels = [
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:54003f491127c642254e48121105d53402568b42e5755718124ae8b687cc2072", upload-time = "2026-12-16T14:46:32Z" },
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:1c5c9113f63258c0924db0dddaae8086df8e1bccfbec0bb1b8e67d14641f4872", upload-time = "2026-12-16T14:46:56Z" },
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp312-cp312-win_amd64.whl", hash = "sha256:ef6e00db6d3577e5c32850276f3317aeeeb18a90bc6c7f150b9deb974c8e8bb7", upload-time = "2026-12-16T14:47:23Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:68e31de14e4d85e52d480a5e3bbecb499eb213218061d511c83f70121525a068", upload-time = "2026-12-16T14:47:52Z" },
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:33ee3bb99eb7cd2c68328c441989b3aeb24fb2d68b5f177713b1ec39cc1a36bb", upload-time = "2026-12-16T14:48:19Z" },
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp313-cp313-win_amd64.whl", hash = "sha256:f6ade28dfd5f72f0b90a718d66e0f44c275496daaacf2667b21468ec9eb871b5", upload-time = "2026-12-16T14:48:44Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:7e45bc22ab94cf0f6750fa2914d945fca6c21a66cfeaabe54410f4340feb52d8", upload-time = "2026-12-16T14:49:11Z" },
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:179359c6f173a76d769bbad44880a43d443fffedab83ffb180093187c59b26c3", upload-time = "2026-12-16T14:49:37Z" },
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp314-cp314-win_amd64.whl", hash = "sha256:522e05206c7750f914eb22f9cda4855d3968a72e028721194490d665a49bb59d", upload-time = "2026-12-16T14:50:05Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:6a827d895f0c1cde29fccc8406b080b99ae3af6ad5aee13e27eae0af3c86c68d", upload-time = "2026-12-16T14:50:40Z" },
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:613a76034183fafea7ee8a18c541a9654204d49c306614ee29213683b6de4612", upload-time = "2026-12-16T14:51:03Z" },
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp314-cp314t-win_amd64.whl", hash = "sha256:7217f07dbeda104fa80741e40ace5349ec181a3acb7f259c74445cb23f7a3114", upload-time = "2026-12-16T14:51:27Z" },
+]
+
+[[package]]
+name = "torch"
+version = "2.16.0+xpu"
+source = { registry = "https://download.pytorch.org/whl/xpu" }
+resolution-markers = [
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "filelock", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "fsspec", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-cmplr-lib-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-cmplr-lib-ur", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-cmplr-lic-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-opencl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-openmp", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-pti", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "intel-sycl-rt", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "jinja2", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "mkl", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "modified-libfabric", marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+    { name = "networkx", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "oneccl", marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+    { name = "oneccl-devel", marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+    { name = "onemkl-license", marker = "sys_platform == 'win32'" },
+    { name = "onemkl-sycl-blas", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "onemkl-sycl-dft", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "onemkl-sycl-lapack", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "onemkl-sycl-rng", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "onemkl-sycl-sparse", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "pyzes", marker = "platform_machine == 'x86_64' and sys_platform != 'win32'" },
+    { name = "setuptools", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "sympy", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "tbb", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "tcmlib", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "triton-xpu", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "typing-extensions", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+    { name = "umf", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:09c5f9f1ce7b089c23c0a1be6500b3728bf3b8c89532fc4723741c78d7a2c34e", upload-time = "2026-12-16T15:43:52Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp312-cp312-win_amd64.whl", hash = "sha256:5c23e10fec8f3e9dc1da941084ac732cf66ad8f43190dd1691b08373f62a8783", upload-time = "2026-12-16T15:44:31Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:0b96647fbda40a07dbf01e420af98fb9b731ac0cdcac3492173503b0fa720380", upload-time = "2026-12-16T15:45:09Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp313-cp313-win_amd64.whl", hash = "sha256:87cf0b6b7c9f3e736e771b6eaccab6e20ae4cf179bd05e3a6b282bd668cbbee3", upload-time = "2026-12-16T15:45:46Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:136e4737d803a40bb3e196705e8da0beedde0c50bee6f743e66891c3343f0549", upload-time = "2026-12-16T15:46:23Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp314-cp314-win_amd64.whl", hash = "sha256:2a2be08f006b0e89ea2c313ad54ffda6647d1ff2fcbf6b278b30cafbff33124a", upload-time = "2026-12-16T15:47:01Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:0521befa046bdc63deaa091b5147b5c1c93e626c3bd5ff1c6ae4e87dd2fe4181", upload-time = "2026-12-16T15:47:39Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp314-cp314t-win_amd64.whl", hash = "sha256:46b526a62df8c1c124d339f691db7d55f91e256494f4f440d6054a09a5a9fd8d", upload-time = "2026-12-16T15:48:16Z" },
 ]
 
 [[package]]
 name = "triton"
 version = "3.9.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'aarch64' and sys_platform == 'linux'",
+]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/c2/7f/79490a3e16cbda1817f00ad6d05694020f1decb1e063f96e83d1cfd2558d/triton-3.9.0-cp312-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5542f4328472fd827dbb1ec43873364c2894682cc3f5d1c74a643762900e243e", size = 263270508, upload-time = "2026-10-27T18:39:01.187Z" },
     { url = "https://files.pythonhosted.org/packages/3f/c9/af85b25e0d98bd921a7646ad1db1c8746250ee04b8f1595982d29b6283cf/triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5e52ab4e2f1d64f0ac494c9aa723697b793f81a91c4cae4c36608ca0bc4267bf", size = 285674620, upload-time = "2026-10-27T18:28:11.992Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/56/21c542b570326950db7799145b706fef79a1c6da7e5975c278bb946d3854/triton-3.9.0-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:8d0b97b333d919e86d06a6b3c8656c27eecaf14f74c1eb64d210234603268ba2", size = 263460848, upload-time = "2026-10-27T18:39:15.547Z" },
     { url = "https://files.pythonhosted.org/packages/26/f5/cdcfdc92a47b3df01759a5172f1fa505aad2b23625ba689fa5883d3ac36e/triton-3.9.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:eab30be40d412e947f3b74b20f50e4f8e07dd11439e7ddc6bd6184cabda2be79", size = 285881516, upload-time = "2026-10-27T18:28:23.251Z" },
+]
+
+[[package]]
+name = "triton"
+version = "3.9.0+git0a6e13e6.rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next" }
+resolution-markers = [
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/triton/triton-3.9.0%2Bgit0a6e13e6.rocm10.2.0-cp312-cp312-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/triton/triton-3.9.0%2Bgit0a6e13e6.rocm10.2.0-cp313-cp313-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/triton/triton-3.9.0%2Bgit0a6e13e6.rocm10.2.0-cp314-cp314-linux_x86_64.whl" },
+]
+
+[[package]]
+name = "triton-xpu"
+version = "3.9.1"
+source = { registry = "https://download.pytorch.org/whl/xpu" }
+dependencies = [
+    { name = "pyelftools", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e0b3168cfe47cc8770bddc5be337cd5c4b1931799b874e1db524c4c5abd63853", upload-time = "2026-12-16T17:11:18Z" },
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp312-abi3-win_amd64.whl", hash = "sha256:1ca510e11f9a8e3f15ec1330181047f81936358ab996b0651c7292ca16b7d051", upload-time = "2026-12-16T17:11:45Z" },
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fe3bc08d2675d113eb507bfb401d6f89631e0db0db4fe8dd0c9d94019ef2407c", upload-time = "2026-12-16T17:13:18Z" },
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp314-cp314t-win_amd64.whl", hash = "sha256:9401f912ddd0b7c0b6260bcc28e0606f5b9d43562c7a613c51fb84ba5bf30302", upload-time = "2026-12-16T17:13:39Z" },
 ]
 
 [[package]]
@@ -573,4 +1814,16 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5", size = 113555, upload-time = "2026-07-02T08:40:05.92Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
+]
+
+[[package]]
+name = "umf"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tcmlib", marker = "platform_machine == 'x86_64' or sys_platform == 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e9/98/4df9fdfac2af58f63652936c6f90c4dbf7c237f6aed2c4310c9583e177b0/umf-1.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:238d186fdd9e9c0fe1489da95b19b0b79045fe26c4aa98bd0a022a2a3603c195", size = 429931, upload-time = "2026-10-16T12:37:02.109Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/7c/f35fe9eaae40a31cb7eafdc5689c90f3ba267391b79d010b4bac9f832a4b/umf-1.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:8aab76eb1404812e753fe916de45299ed3c460b227558a41df768c31a663c11e", size = 296227, upload-time = "2026-10-16T12:33:40.537Z" },
 ]
