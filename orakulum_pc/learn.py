@@ -25,6 +25,8 @@ PLENTY = 500
 # Sieť pre telefón, ktorá sa učí od obrovskej: šírky, vrstvy, hlavy.
 STUDENT = ((128, 192), (3, 4), 8)
 KEEP = 3
+# O koľko musí chyba na overení prevýšiť najlepšiu, aby šlo o učenie naspamäť a nie o šum. Rovnaké číslo má Trainer v telefóne.
+GAP = 1e-3
 # Koľko sietí sa na grafickej karte učí naraz. Jedna ju nezamestná, väčšinu času by čakala na procesor.
 TOGETHER = {"svizna": 16, "velka": 12, "obrovska": 4}
 
@@ -158,7 +160,11 @@ def train(net, data, first, stop, epochs, patience, scale=1.0, teacher=None, kno
     S [teacher], čo je výsledok answers(), sa učia napodobniť jeho odpovede.
 
     Keď [go] povie dosť, platí najlepšia hotová epocha. Bez jedinej hotovej epochy je chyba nekonečno: nenaučená sieť
-    má chybu blízko náhody a pri výbere by občas porazila naučené. [known] je sieť, ktorá sa už učila, tej stačí aj kúsok."""
+    má chybu blízko náhody a pri výbere by občas porazila naučené. [known] je sieť, ktorá sa už učila, tej stačí aj kúsok;
+    jej chyba pred učením je nultá epocha, takže sa nikdy nevráti horšia, než prišla.
+
+    Proti učeniu naspamäť: každá sieť skončí, keď sa [patience] epoch nezlepší, alebo keď jej tri epochy po sebe chyba
+    na učení klesá a na overení rastie citeľne nad najlepšiu. Vždy platia váhy z najlepšej epochy."""
     k = len(net.configs)
     cuda = data.x.device.type == "cuda"
     net.half = precision(data.x.device)
@@ -167,6 +173,8 @@ def train(net, data, first, stop, epochs, patience, scale=1.0, teacher=None, kno
     opt = Steps(net, scale)
     best, best_flat, bad, curves = [math.inf] * k, net.flat.detach().clone(), [0] * k, [[] for _ in range(k)]
     rows = list(range(k))  # siete, ktoré sa ešte učia
+    if known:
+        best = [loss if math.isfinite(loss) else math.inf for loss in losses(net, data, stop)]
     alive = True
     for epoch in range(epochs):
         opt.net.train()
@@ -200,7 +208,9 @@ def train(net, data, first, stop, epochs, patience, scale=1.0, teacher=None, kno
                 best_flat[i] = opt.net.flat.detach()[at]
             else:
                 bad[i] += 1
-            if bad[i] < patience:
+            c = curves[i]
+            apart = bad[i] >= 3 and len(c) >= 4 and c[-1][1] > best[i] * (1 + GAP) and all(c[j][0] < c[j - 1][0] and c[j][1] > c[j - 1][1] for j in (-3, -2, -1))
+            if bad[i] < patience and not apart:
                 stay.append(at)
         shown = min(range(k), key=lambda i: best[i])
         if curves[shown]:
@@ -228,7 +238,7 @@ def joint(nets, data, ts):
 class Search:
     """Skúša siete, kým má čas. Stav po každej hotovej skupine uloží [save], takže sa dá pokračovať."""
 
-    def __init__(self, job, start, device, kept=None, tried=0, save=lambda *a: None, on=lambda **a: None, go=lambda: True):
+    def __init__(self, job, start, device, kept=None, tried=0, save=lambda *a: None, on=lambda **a: None, go=lambda: True, more=None):
         self.job, self.device, self.save, self.on, self.go = job, device, save, on, go
         drum = Drum(*job["osudie"]) if job.get("osudie") else FIVE
         self.data = Data(job["tahy"], device, drum, job.get("od"))
@@ -244,6 +254,9 @@ class Search:
             gpu, i = card(device)
             gpu.set_per_process_memory_fraction(0.85, i)
         on(sampion=joint([n.to(device) for n in self.start], self.data, self.stop))
+        if more:
+            # Sieť tej istej hry z knižnice (import alebo minulá práca) je ďalší štart; šampiónom telefónu nie je.
+            self.start += [n.to(device) for n in read(more) if n.drum == self.data.drum and fits_phone(n.config)]
 
     def group(self):
         """Nastavenia sietí, ktoré sú na rade a budú sa učiť naraz."""

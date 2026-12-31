@@ -56,6 +56,20 @@ Naraz sa učí jedna hra. Euromilióny a Eurojackpot majú dve siete, druhú pre
 ## Čo počítač dostane
 Len ťahy na učenie a na zastavenie a doterajšieho šampióna. Posledné ťahy (pri LOTO 5 z 35 asi 700, pri mladších hrách menej) ostávajú v telefóne, lebo na nich sa rozhoduje, či je nová sieť naozaj lepšia. Žrebovanie je náhodné a ani obrovská sieť nezvyšuje šancu na výhru.
 
+## Okno programu
+Okno vyzerá ako appka v telefóne: sklenená guľa s guľôčkami, dole lišta so stránkami Domov, Siete, Práce a Telefóny, nastavenia pod ikonou vpravo hore. Svetlý alebo tmavý motív sa riadi nastavením systému; v Nastaveniach, Vzhľad, sa dá zvoliť natrvalo. Pohyb gule je len ozdoba a dá sa tam vypnúť.
+
+## Import / Export modelov
+Stránka Siete v okne programu je Import / Export modelov. Každá naučená sieť sa odkladá do knižnice v priečinku `modely` pri dátach programu a tabuľka ukazuje pre každú hru, odkiaľ sieť je, kedy sa učila a akú má chybu na overení oproti náhode.
+
+- **Exportovať siete** stiahne jeden súbor `orakulum-modely.zip`. Ten istý súbor berie appka v Nastaveniach, Import / Export modelov.
+- **Importovať siete** prijme taký súbor z appky alebo z iného počítača. Pred prepísaním sa overí obsah, verzia a odtlačky SHA-256; keď niečo nesedí, ostanú pôvodné siete.
+- **Odstrániť** vráti časť hry do stavu bez siete.
+
+Telefóny, práce ani nastavenie programu sa pri tom nemenia. Sieť z knižnice sa pri ďalšej práci pre tú istú hru použije ako ďalší štart učenia.
+
+Učenie sa bráni učeniu naspamäť: každá sieť skončí, keď sa prestane zlepšovať na ťahoch, ktoré pri učení nevidela, a platí jej najlepšia epocha. Okno pri bežiacej práci ukazuje rozdiel medzi učením a overením.
+
 ## Veľkosti
 | | Šírka a vrstvy | Kam ide |
 |---|---|---|

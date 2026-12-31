@@ -1,6 +1,7 @@
 """Čo počítač robí: pamätá si telefóny, prácu aj hotové siete a odpovedá na otázky telefónu."""
 import hashlib
 import json
+import math
 import os
 import re
 import secrets
@@ -14,7 +15,7 @@ import traceback
 from dataclasses import astuple
 from pathlib import Path
 
-from . import VERSION, learn, link, skuska
+from . import VERSION, learn, link, pack, skuska
 from .net import FIVE, Drum, read
 
 HISTORY = 10
@@ -78,6 +79,7 @@ class Desk:
     def __init__(self, root=None):
         self.root = Path(root) if root else home()
         (self.root / "prace").mkdir(parents=True, exist_ok=True)
+        (self.root / "modely").mkdir(exist_ok=True)
         self.lock = threading.RLock()
         self.pairing = link.Pairing()
         self.name = socket.gethostname()
@@ -195,6 +197,10 @@ class Desk:
                 d.mkdir(parents=True)
                 put(d / "zadanie.json", job)
                 put(d / "zaciatok.ork5", body)
+                # Sieť tej istej časti hry z knižnice sa pribalí k práci, aby pokračovanie po výpadku začínalo z toho istého.
+                shelf = self.root / "modely" / ((job.get("kluc") or "loto5z35:0").replace(":", "-") + ".ork5")
+                if re.fullmatch(r"[a-z0-9]{1,32}-[01]\.ork5", shelf.name) and shelf.exists():
+                    put(d / "kniznica.ork5", shelf.read_bytes())
                 self.jobs[job["id"]] = {"id": job["id"], "telefon": pid, "stav": "caka", "od": time.time(), "sekundy": job["sekundy"], "velkost": job["velkost"], "hra": job["hra"], "cast": job["cast"], "kluc": job["kluc"], "nahoda": Drum(*job["osudie"]).chance, "ubehlo": 0, "vyskusane": 0}
                 self.note(job["id"])
             self.wake.set()
@@ -307,7 +313,8 @@ class Desk:
                 f.rename(d / f.name.replace("nova", "najlepsia", 1))
             self.note(job, vyskusane=tried, ubehlo=spent())
 
-        s = learn.Search(task, (d / "zaciatok.ork5").read_bytes(), device, kept, j["vyskusane"], save, on, go)
+        more = d / "kniznica.ork5"
+        s = learn.Search(task, (d / "zaciatok.ork5").read_bytes(), device, kept, j["vyskusane"], save, on, go, more.read_bytes() if more.exists() else None)
         found = s.run(lambda: j["sekundy"] - spent())
         if found is not None:
             loss, raw = found
@@ -321,6 +328,100 @@ class Desk:
                 self.note(job, stav="chyba", ubehlo=spent(), sprava="Za ten čas sa nestihla dotrénovať ani jedna sieť.")
                 return
             self.note(job, stav="hotovo", najlepsia=loss, popis=what, velkost_b=len(raw), poslanie=1, dorucene=False, ubehlo=min(spent(), j["sekundy"]), koniec=time.time())
+            self.shelve(j, task, raw, loss, what)
+
+    # ---- knižnica sietí: samostatný import a export ----
+    # Posledná hotová alebo importovaná sieť každej časti hry. S telefónmi, prácami ani nastavením nemá nič spoločné:
+    # žije v priečinku modely a opisuje ju kniznica.json.
+
+    def shelf(self):
+        f = self.root / "modely" / "kniznica.json"
+        try:
+            return json.loads(f.read_text("utf-8")) if f.exists() else {}
+        except (OSError, ValueError):
+            return {}
+
+    def shelve(self, j, task, raw, loss, what):
+        """Hotová sieť práce ide do knižnice pod svojou hrou a časťou. Stará appka kľúč neposielala, učila len LOTO 5 z 35."""
+        game, _, part = (j.get("kluc") or "loto5z35:0").partition(":")
+        if game not in pack.GAMES or part not in ("0", "1") or int(part) >= len(pack.GAMES[game][1]):
+            return
+        if tuple(pack.describe(raw)["osudie"]) != pack.GAMES[game][1][int(part)]:
+            return  # osudie hry sa medzitým zmenilo
+        with self.lock:
+            books = self.shelf()
+            put(self.root / "modely" / f"{game}-{part}.ork5", raw)
+            books[f"{game}-{part}"] = {"hra": game, "cast": int(part), "povod": "natrénovaná tu", "trenovane": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "trenovanePo": "", "epochy": 0,
+                                       "popis": what, "validacia": loss, "sha256": pack.sha(raw), "seed": task.get("seed")}
+            put(self.root / "modely" / "kniznica.json", books)
+
+    def models(self):
+        """Prehľad pre okno programu: každá časť každej hry, aj tá bez siete."""
+        books, out = self.shelf(), []
+        for game, (_, drums) in pack.GAMES.items():
+            for part, (pool, _) in enumerate(drums):
+                b = books.get(f"{game}-{part}")
+                ok = b is not None and (self.root / "modely" / f"{game}-{part}.ork5").exists()
+                out.append({"kluc": f"{game}-{part}", "nazov": pack.label(game, part), "nahoda": math.log(pool), **({k: b.get(k) for k in ("povod", "trenovane", "trenovanePo", "popis", "validacia", "epochy")} if ok else {})})
+        return out
+
+    def export_models(self):
+        books, models = self.shelf(), []
+        for key, b in books.items():
+            f = self.root / "modely" / f"{key}.ork5"
+            if f.exists():
+                models.append({**b, "raw": f.read_bytes()})
+        return pack.write_pack(models, f"Orákulum pre počítač {VERSION}, {self.name}", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+
+    def import_models(self, raw):
+        """Balík sa najprv celý overí v pamäti. Potom sa pôvodné siete odložia do zálohy, nové sa zapíšu a znova prečítajú z disku;
+        keď niečo nesedí, záloha sa vráti. Vráti mená prijatých sietí."""
+        _, _, models = pack.read_pack(raw)
+        d, backup = self.root / "modely", self.root / "modely-zaloha"
+        with self.lock:
+            shutil.rmtree(backup, ignore_errors=True)
+            shutil.copytree(d, backup)
+            try:
+                books = self.shelf()
+                for m in models:
+                    key = f"{m['hra']}-{m['cast']}"
+                    put(d / f"{key}.ork5", m["raw"])
+                    books[key] = {k: m[k] for k in ("hra", "cast", "trenovane", "trenovanePo", "epochy", "popis", "validacia", "trening", "sha256", "seed")} | {"povod": "importovaná zo súboru"}
+                put(d / "kniznica.json", books)
+                for m in models:
+                    # To, čo je na disku, sa musí dať načítať a sedieť s balíkom.
+                    back = (d / f"{m['hra']}-{m['cast']}.ork5").read_bytes()
+                    if pack.sha(back) != m["sha256"]:
+                        raise pack.PackError("Uložená sieť nesedí s balíkom.")
+                    self.probe(back)
+            except Exception as e:
+                shutil.rmtree(d, ignore_errors=True)
+                shutil.copytree(backup, d)
+                shutil.rmtree(backup, ignore_errors=True)
+                raise pack.PackError(f"Import sa nepodaril, pôvodné siete ostali bez zmeny. {e}") from None
+            shutil.rmtree(backup, ignore_errors=True)
+        return [pack.label(m["hra"], m["cast"]) for m in models]
+
+    def probe(self, raw):
+        """Sieť musí dať na skúšobných ťahoch konečné skóre."""
+        import torch
+        from .net import Data
+        for n in read(raw):
+            k, pick = n.drum.pool, n.drum.pick
+            masks = [sum(1 << ((t * 7 + i * 3) % k) for i in range(pick)) for t in range(80)]
+            masks = [m if m.bit_count() == pick else (1 << pick) - 1 for m in masks]
+            with torch.inference_mode():
+                if not torch.isfinite(n.eval()(Data(masks, drum=n.drum), torch.tensor([80]))).all():
+                    raise pack.PackError("Sieť dáva nezmyselné skóre.")
+
+    def drop_model(self, key):
+        """Odstráni sieť z knižnice; časť hry je potom v pôvodnom stave, bez siete."""
+        with self.lock:
+            books = self.shelf()
+            if books.pop(key, None) is not None:
+                put(self.root / "modely" / "kniznica.json", books)
+            if re.fullmatch(r"[a-z0-9]{1,32}-[01]", key):
+                (self.root / "modely" / f"{key}.ork5").unlink(missing_ok=True)
 
     def tidy(self):
         """Necháva posledných desať prác, aby sa dali poslať znova."""

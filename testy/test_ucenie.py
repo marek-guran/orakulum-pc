@@ -211,3 +211,26 @@ def test_net_saved_twice_by_power_cut_counts_once(small, tmp_path, monkeypatch):
     monkeypatch.setattr(learn.Search, "run", lambda self, left: got.extend(self.kept))
     desk.do(work["id"])
     assert got == [(3.5, START)]
+
+
+def test_known_net_never_comes_back_worse_than_it_started():
+    """Dotrénovanie: chyba pred učením je nultá epocha. Keď učenie nepomôže, vrátia sa pôvodné váhy."""
+    data, first, stop = Data(draws(400)), torch.arange(50, 300), torch.arange(300, 400)
+    net = Net(Config("MLP", 16, 1, 6, 0.0, 0.5, 0.0, seed=3))  # s takýmto krokom sa sieť len kazí
+    was, start = net.flat.detach().clone(), learn.losses(net, data, stop)[0]
+    best = learn.train(net, data, first, stop, 6, 2, known=True)
+    assert best[0] <= start + 1e-6
+    assert abs(learn.losses(net, data, stop)[0] - best[0]) < 1e-5
+    if best[0] == pytest.approx(start, abs=1e-6):
+        assert torch.equal(net.flat.detach(), was)
+
+
+def test_memorising_stops_early_and_best_weights_return():
+    """Veľká sieť na krátkej náhodnej histórii sa učí naspamäť: nesmie dobehnúť všetky epochy a platí jej najlepšia epocha."""
+    data, first, stop = Data(draws(260, seed=5)), torch.arange(50, 130), torch.arange(130, 260)
+    net, curve = Net(Config("MLP", 64, 1, 8, 0.0, 3e-3, 0.0, seed=4)), []
+    best = learn.train(net, data, first, stop, 200, 200, on=lambda c: curve.__setitem__(slice(None), c))
+    assert len(curve) < 200, "učenie naspamäť sa má zastaviť samo"
+    assert best[0] == pytest.approx(min(v for _, v in curve), abs=1e-6)
+    assert abs(learn.losses(net, data, stop)[0] - best[0]) < 1e-5
+    assert curve[-1][0] < curve[0][0] and curve[-1][1] > best[0]

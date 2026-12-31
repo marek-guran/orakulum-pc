@@ -7,7 +7,10 @@ from importlib.resources import files
 from urllib.parse import parse_qs, urlsplit
 
 from . import VERSION, link
+from .pack import MAX_TOTAL, PackError
 
+# Obrázky guľôčok si stránka počíta sama a vkladá ako data:, nič iné zvonka nenačíta.
+CSP = "default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'"
 TYPES = {"html": "text/html; charset=utf-8", "ttf": "font/ttf"}
 
 
@@ -30,7 +33,7 @@ def view(desk):
         code = desk.pairing.current()
         return {"verzia": VERSION, "pc": desk.name, "adresy": link.addresses(), "kod": code, "platnost": max(0, int(desk.pairing.until - time.monotonic())), "telefony": phones,
                 "zariadenia": [{"id": d, "meno": n} for d, n in desk.devices], "zvolene": desk.state.get("zariadenie", "auto"), "teraz": time.time(), "varovanie": desk.warning,
-                "prace": [{k: v for k, v in j.items()} for j in jobs]}
+                "prace": [{k: v for k, v in j.items()} for j in jobs], "modely": desk.models()}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -47,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", CSP)
         self.end_headers()
         self.wfile.write(body)
 
@@ -61,18 +64,34 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, files(__package__).joinpath("web", "index.html").read_bytes(), TYPES["html"])
         if u.path == "/stav" and self.headers.get("X-Kluc") == self.server.token:
             return self.reply(200, json.dumps(view(self.server.desk), ensure_ascii=False).encode())
+        if u.path == "/modely/export" and self.headers.get("X-Kluc") == self.server.token:
+            try:
+                return self.reply(200, self.server.desk.export_models(), "application/zip")
+            except PackError as e:
+                return self.reply(409, str(e).encode(), "text/plain; charset=utf-8")
         self.reply(404, "Otvor okno cez program Orákulum.".encode(), "text/plain; charset=utf-8")
 
     def do_POST(self):
         if not self.allowed() or self.headers.get("X-Kluc") != self.server.token:
             return self.reply(403, b"")
         size = int(self.headers.get("Content-Length", 0))
+        if urlsplit(self.path).path == "/modely/import":
+            # Jediná požiadavka s veľkým telom: balík sietí vybraný v okne programu.
+            if not 0 < size <= MAX_TOTAL:
+                return self.reply(413, "Balík je príliš veľký.".encode(), "text/plain; charset=utf-8")
+            try:
+                names = self.server.desk.import_models(self.rfile.read(size))
+            except PackError as e:
+                return self.reply(422, str(e).encode(), "text/plain; charset=utf-8")
+            return self.reply(200, json.dumps({"prijate": names}, ensure_ascii=False).encode())
         if size > 4096:
             return self.reply(413, b"")
         desk, q = self.server.desk, json.loads(self.rfile.read(size) or b"{}")
         what, which = q.get("co"), q.get("id")
         if what in ("znova", "koniec", "zrus") and which in desk.jobs:
             {"znova": desk.resend, "koniec": desk.end, "zrus": desk.cancel}[what](which)
+        elif what == "odstran":
+            desk.drop_model(str(which))
         elif what == "zabudni":
             desk.forget(which)
         elif what == "kod":

@@ -1,6 +1,6 @@
 [project]
 name = "orakulum-pc"
-version = "1.3.1"
+version = "1.5.0"
 description = "Tréning siete pre appku Orákulum na grafickej karte alebo procesore"
 requires-python = ">=3.12,<3.15"
 dependencies = ["numpy>=2.1", "cryptography>=45"]

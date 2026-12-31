@@ -1,2 +1,2 @@
 """Orákulum pre počítač: natrénuje na grafickej karte alebo procesore sieť pre telefón."""
-VERSION = "1.3.1"
+VERSION = "1.5.0"
