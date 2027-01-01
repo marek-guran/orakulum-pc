@@ -10,16 +10,17 @@
 --hot:light-dark(#b8370f,#ff7a50);--onhot:light-dark(#fff,#2a0a00);--glow:light-dark(#f2542b,#ff6a3d);--onglow:light-dark(#fff,#2a0a00);
 --contact:light-dark(rgb(61 102 108/.42),rgb(2 10 12/.75));--sink:light-dark(rgb(61 102 108/.3),rgb(2 10 12/.62));--rim:light-dark(rgb(255 255 255/.85),rgb(255 246 232/.1));
 --gloss:light-dark(rgb(255 255 255/.3),rgb(255 246 232/.2));--edge:light-dark(rgb(255 255 255/.75),rgb(255 246 232/.38));--drop:light-dark(rgb(61 102 108/.24),rgb(2 10 12/.55));
---pane:clamp(340px,48vw,620px);--hero:350px;--gx:50vw;--gy:220px;--gr:150px;--home:1}
+--pane:clamp(430px,46vw,760px);--hero:350px;--gx:50vw;--gy:220px;--gr:150px;--home:1}
 :root[data-motiv=svetly]{color-scheme:light}:root[data-motiv=tmavy]{color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 body{font:400 16px/24px Ins,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
 /* Miestnosť: svetlo okolo gule, dole prechádza do stránky. */
 #room{position:absolute;top:0;left:0;right:0;height:calc(var(--gy) + 2*var(--gr));pointer-events:none;opacity:var(--home);background:linear-gradient(transparent calc(var(--gy) + .6*var(--gr)),var(--bg) calc(var(--gy) + 1.95*var(--gr))),radial-gradient(circle calc(2.6*var(--gr)) at var(--gx) var(--gy),var(--high),var(--low))}
 #stage{position:absolute;top:0;left:0;width:100%;height:440px;pointer-events:none}
-header{position:absolute;top:0;left:0;right:0;z-index:6;height:64px;padding:0 24px;display:flex;align-items:center;gap:14px}
-h1{font:600 21px/25px Ins;letter-spacing:-.018em;margin-right:auto}#who{color:var(--soft);font-size:14px}
-#side{position:relative;z-index:2;max-width:640px;margin:auto;padding:calc(64px + var(--hero)) 24px 150px;transition:padding-top .45s cubic-bezier(.2,.9,.3,1)}
+header{position:absolute;top:0;left:0;right:0;z-index:6;height:64px;padding:0 24px;display:flex;align-items:center;gap:14px;pointer-events:none}header>*{pointer-events:auto}
+h1{font:600 21px/25px Ins;letter-spacing:-.018em;margin-right:auto;flex:none}#who{color:var(--soft);font-size:14px}
+#chips{display:none;gap:8px;margin-right:auto;min-width:0;overflow:hidden;white-space:nowrap}.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:16px;background:color-mix(in srgb,var(--ink),transparent 92%);color:var(--soft);font-size:14px}.chip .orb{--d:12px}.chip .orb::before{display:none}
+#side{position:relative;z-index:2;max-width:640px;margin:auto;padding:calc(64px + var(--hero)) 24px 28px;transition:padding-top .45s cubic-bezier(.2,.9,.3,1)}
 h2{font:600 30px/34px Ins;letter-spacing:-.018em;text-wrap:balance;margin-bottom:8px}h3{font:600 20px/25px Ins;letter-spacing:-.018em;margin-bottom:6px}
 p{color:var(--soft);max-width:60ch}p+p{margin-top:8px}small{display:block;color:var(--soft);font-size:14px;line-height:20px}code{font:600 1em Ins;color:var(--ink)}
 section{padding:28px 0;border-top:1px solid var(--line)}section.first{border:0;padding-top:0}
@@ -61,6 +62,11 @@ button{font:600 16px/20px Ins;color:var(--ink);border:0;background:none;cursor:p
 svg.plot{width:100%;height:230px;display:block;overflow:visible;margin-bottom:18px}svg.plot text{fill:var(--soft);font:13px Ins}
 .legend{display:flex;gap:22px;font-size:14px;color:var(--soft);flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--c);vertical-align:middle;margin-right:8px}.legend .d:before{border-top-style:dashed}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;line-height:18px;opacity:0;transition:opacity .12s}
+/* Pod guľou na širokej obrazovke: stav programu veľkým písmom. Päta s dobrovoľnou podporou. */
+#cap{display:none}.left{font:44px/50px Any;letter-spacing:-.01em;margin-top:2px}.left span{font:400 16px/24px Ins;color:var(--soft);letter-spacing:0;margin-left:12px}
+.steps{list-style:none;padding:0;margin-top:12px}.steps li{display:flex;gap:16px;align-items:flex-start;padding:16px 0}.steps li+li{border-top:1px solid var(--line)}.steps .orb{--d:36px;margin-top:-4px}.steps p{color:var(--ink)}
+#foot{position:relative;z-index:2;max-width:640px;margin:auto;padding:0 24px 150px;display:flex;align-items:center;gap:16px;color:var(--soft);font-size:14px;line-height:20px}#foot span{max-width:30ch}
+a.key{text-decoration:none;gap:10px;font:600 16px/20px Ins;color:var(--ink);flex:none}a.key svg{width:22px;height:22px}
 [hidden]{display:none!important}
 
 /* Spodná lišta: jediná rozsvietená guľa cestuje po drážke. */
@@ -71,17 +77,25 @@ svg.plot{width:100%;height:230px;display:block;overflow:visible;margin-bottom:18
 #roller{--d:46px;position:absolute;top:14px;left:0;margin-left:-23px;pointer-events:none;transform:translateX(var(--x,0px));transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .3s}
 #roller svg{transform:rotate(var(--turn,0deg));transition:transform .5s cubic-bezier(.3,1.3,.5,1)}#roller.away{opacity:0}#bar.still #roller,#bar.still #roller svg{transition:none}
 
-/* Široké okno: scéna stojí vľavo, obsah sa posúva vpravo (ako paneOf v appke). */
-@media(min-width:900px) and (min-aspect-ratio:11/10){
-body{overflow:hidden}header{position:fixed;padding:0 36px}#room{position:fixed;height:auto;bottom:0}#stage{position:fixed;width:calc(100vw - var(--pane));height:100vh}
-#side{position:fixed;top:0;right:0;bottom:0;width:var(--pane);max-width:none;overflow-y:auto;padding:96px 44px 170px 12px;scrollbar-width:none;mask-image:linear-gradient(transparent 44px,#000 92px,#000 calc(100% - 170px),transparent calc(100% - 104px))}
-#bar{left:auto;width:var(--pane);background:none;padding-right:26px}:root:not([data-page=domov]) .page>section.first h2{min-height:0;padding:0}}
+/* Široké okno: scéna a stav vľavo, lišta hore, podrobnosti sa posúvajú vpravo. */
+@media(min-width:1000px) and (min-aspect-ratio:11/10){
+body{overflow:hidden}header{position:fixed;height:88px;padding:0 36px}h1{margin-right:18px;font-size:23px}#who{display:none}#chips{display:flex}
+#room{position:fixed;height:auto;bottom:0}#stage{position:fixed;width:calc(100vw - var(--pane));height:100vh}
+#side{position:fixed;top:0;right:0;bottom:0;width:var(--pane);max-width:none;overflow-y:auto;padding:128px 56px 80px 16px;scrollbar-width:none;mask-image:linear-gradient(transparent 74px,#000 120px,#000 calc(100% - 70px),transparent calc(100% - 10px))}
+#bar{top:0;bottom:auto;left:calc(100vw - var(--pane) - 6px);right:auto;width:min(470px,calc(var(--pane) - 100px));background:none}
+#p-domov #top{display:none}#p-domov #top~section{border:0;padding-top:0}
+#cap{display:block;position:fixed;z-index:2;left:0;width:calc(100vw - var(--pane));top:calc(var(--gy) + var(--gr)*1.13 + 20px);padding:0 24px;text-align:center;transition:opacity .3s}#cap>*{margin-inline:auto}#cap .code{width:min(540px,100%);justify-content:center;margin-bottom:20px}#cap p{max-width:46ch}
+:root:not([data-page=domov]) #cap{opacity:0;pointer-events:none}
+#foot{position:fixed;left:36px;bottom:26px;margin:0;padding:0;max-width:none}.facts dd{font-size:32px;line-height:38px}
+:root:not([data-page=domov]) .page>section.first h2{min-height:0;padding:0}}
+@media(min-width:1000px) and (min-aspect-ratio:11/10) and (max-height:740px){#cap p{display:none}}
+@media(min-width:1000px) and (min-aspect-ratio:11/10) and (max-height:640px){#cap .game,#foot span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<div id="room"></div><canvas id="stage" aria-hidden="true"></canvas>
-<header><h1>Orákulum</h1><span id="who"></span><button class="icon" id="gear" aria-label="Nastavenia" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h8M19.5 8h.5M4 16h.5M12 16h8"/><circle cx="15.5" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></header>
+<div id="room"></div><canvas id="stage" aria-hidden="true"></canvas><div id="cap"></div>
+<header><h1>Orákulum</h1><div id="chips"></div><span id="who"></span><button class="icon" id="gear" aria-label="Nastavenia" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h8M19.5 8h.5M4 16h.5M12 16h8"/><circle cx="15.5" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></header>
 <main id="side">
-<div class="page" id="p-domov"><section class="first" id="top"></section><section id="job" hidden></section></div>
+<div class="page" id="p-domov"><section class="first" id="top"></section><section id="more" hidden></section><section id="job" hidden></section></div>
 <div class="page" id="p-siete" hidden><section class="first"><h2>Import / Export modelov</h2><p>Prenáša len natrénované siete. Telefóny, práce ani nastavenie programu sa nemenia. Súbor ZIP je ten istý, aký berie appka v Nastaveniach.</p><div class="acts two"><button class="key" id="exp">Exportovať siete</button><button class="key" id="imp">Importovať siete</button><input type="file" id="file" accept=".zip,application/zip" hidden></div><p id="mnote" role="status" style="margin-top:14px"></p></section><section><h3>Siete v počítači</h3><div class="rows" id="mlist"></div></section></div>
 <div class="page" id="p-prace" hidden><section class="first" id="old"></section></div>
 <div class="page" id="p-telefony" hidden><section class="first" id="phones"></section></div>
@@ -91,20 +105,21 @@ body{overflow:hidden}header{position:fixed;padding:0 36px}#room{position:fixed;h
 <section><div class="row" style="padding:0"><div><b>Pohyb scény</b><small>Guľôčky v guli sa hýbu a pri učení víria. Vypnutý pohyb ušetrí trochu výkonu.</small></div><button class="sw" id="pohyb" role="switch" aria-label="Pohyb scény"><i class="orb"></i></button></div></section>
 <section><h3>O programe</h3><p id="about"></p><p>Žrebovanie je náhodné a sieť šancu na výhru nezvyšuje. Program je na zábavu a skúšanie.</p></section></div>
 </main>
+<footer id="foot"><a class="key" href="https://ko-fi.com/marekguran" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7.5h12V14a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path class="f" d="M10 15.6l-2.4-2.3a1.55 1.55 0 0 1 2.4-2 1.55 1.55 0 0 1 2.4 2z"/></svg>Podpor ma na Ko-fi</a><span>Dobrovoľné. Nič sa tým neodomkne a šancu na výhru to nemení.</span></footer>
 <nav id="bar" aria-label="Stránky"><div></div></nav><div id="tip"></div>
 <script>
 const root=document.documentElement,key=new URLSearchParams(location.search).get('t'),$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=(v,d=4)=>v==null?'–':v.toLocaleString('sk-SK',{minimumFractionDigits:d,maximumFractionDigits:d});
 const len=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0;return h?`${h} h ${m} min`:m?`${m} min`:`${s} s`},when=t=>new Date(t*1000).toLocaleString('sk-SK',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'});
 const size={svizna:'Svižná',velka:'Veľká',obrovska:'Obrovská'},game=j=>(j.hra??'LOTO 5 z 35')+(j.cast?`, ${j.cast}`:''),luck=j=>j.nahoda??Math.log(35),pool=j=>Math.round(Math.exp(luck(j))),store=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}};
-const mqWide=matchMedia('(min-width:900px) and (min-aspect-ratio:11/10)'),mqDark=matchMedia('(prefers-color-scheme:dark)'),mqStill=matchMedia('(prefers-reduced-motion:reduce)');
+const mqWide=matchMedia('(min-width:1000px) and (min-aspect-ratio:11/10)'),mqDark=matchMedia('(prefers-color-scheme:dark)'),mqStill=matchMedia('(prefers-reduced-motion:reduce)');
 let shown={},data,pairing=false,page='domov',moving=store('pohyb')!=='nie';
 const still=()=>!moving||mqStill.matches,dark=()=>root.dataset.motiv=='tmavy'||root.dataset.motiv!='svetly'&&mqDark.matches;
 
 /* Vzhľad: miestnosť a porcelán ako StagePalette, farba hry ako Accent v Game.kt [noc, číslo, deň, číslo, text v noci, text cez deň]. */
 const hex=h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),rgb=(c,a=1)=>`rgb(${c.map(v=>v*255|0).join(' ')}/${a})`;
-const NIGHT={low:hex('071a1e'),high:hex('1c4a4e'),shade:hex('020a0c'),lamp:hex('fff6e8'),shell:hex('f6f0e2'),ink:hex('0c2b30'),glass:hex('8fd6cb'),light:0},DAY={low:hex('c3d4d3'),high:hex('eef4f2'),shade:hex('3d666c'),lamp:hex('ffffff'),shell:hex('ffffff'),ink:hex('0d2f36'),glass:hex('2a7f78'),light:1};
+const NIGHT={low:hex('071a1e'),high:hex('1c4a4e'),shade:hex('020a0c'),lamp:hex('fff6e8'),shell:hex('f6f0e2'),ink:hex('0c2b30'),glass:hex('8fd6cb'),groove:hex('143a3f'),light:0},DAY={low:hex('c3d4d3'),high:hex('eef4f2'),shade:hex('3d666c'),lamp:hex('ffffff'),shell:hex('ffffff'),ink:hex('0d2f36'),glass:hex('2a7f78'),groove:hex('c3d2cf'),light:1};
 const ACCENT={loto5z35:'ff6a3d 2a0a00 f2542b ffffff ff7a50 b8370f',loto:'4fb3ff 001d33 1c7fe0 ffffff 4fb3ff 0b5cb8',extravyplata:'c79bff 26004d 8f4be0 ffffff c79bff 7030bd',vsetkoalebonic:'b9db4e 1c2600 6c9a00 ffffff b9db4e 456b00',euromiliony:'ffc83d 2b1d00 e0a100 0d2f36 ffc83d 7a5200',eurojackpot:'ff7eb6 33001a db3b83 ffffff ff7eb6 a81b60'};
-let PAL=NIGHT,INK,sprite={},looked,hue='loto5z35';
+let PAL=NIGHT,ACC,INK,sprite={},looked,hue='loto5z35';
 function paint(p,body,lit){const PX=168,c=document.createElement('canvas');c.width=c.height=PX;const g=c.getContext('2d'),im=g.createImageData(PX,PX),o=im.data,half=PX/2,rad=half-1.5,kx=-.4603,ky=.7672,kz=.4467,day=p.light>.5,lamp=day?.34:.74,shineK=day?.62:.46,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,sm=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
  for(let j=0;j<PX;j++)for(let i=0;i<PX;i++){const x=(i+.5-half)/rad,y=(half-j-.5)/rad,d=Math.hypot(x,y),a=cl((1-d)*rad+.5);if(a<=0)continue;
   const k=d>1?1/d:1,nx=x*k,ny=y*k,nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny)),dif=cl((nx*kx+ny*ky+nz*kz)*.8+.2),up=.5+.5*ny,under=1-.42*(.5-.5*ny);
@@ -113,8 +128,8 @@ function paint(p,body,lit){const PX=168,c=document.createElement('canvas');c.wid
   for(let n=0;n<3;n++){const sky=p.low[n]+(p.high[n]-p.low[n])*up,amb=(sky+(1-sky)*.32)*.8*under;o[q+n]=Math.round(cl(body[n]*(amb+p.lamp[n]*dif*lamp)+body[n]*lit*.1+sky*fr+p.lamp[n]*shine)*255)}
   o[q+3]=Math.round(a*255)}
  g.putImageData(im,0,0);return c}
-function look(){const d=dark(),id=d+hue;if(looked==id)return;looked=id;PAL=d?NIGHT:DAY;const a=ACCENT[hue].split(' ');INK={shell:rgb(PAL.ink),tone:rgb(d?PAL.ink:PAL.shell)};
- sprite={shell:paint(PAL,PAL.shell,0),tone:paint(PAL,PAL.glass,0),lit:paint(PAL,hex(a[d?0:2]),1)};for(const n in sprite)root.style.setProperty('--img-'+n,`url(${sprite[n].toDataURL()})`);
+function look(){const d=dark(),id=d+hue;if(looked==id)return;looked=id;PAL=d?NIGHT:DAY;const a=ACCENT[hue].split(' ');ACC=hex(a[d?0:2]);INK={shell:rgb(PAL.ink),tone:rgb(d?PAL.ink:PAL.shell)};
+ sprite={shell:paint(PAL,PAL.shell,0),tone:paint(PAL,PAL.glass,0),lit:paint(PAL,ACC,1)};for(const n in sprite)root.style.setProperty('--img-'+n,`url(${sprite[n].toDataURL()})`);
  root.style.setProperty('--glow',`light-dark(#${a[2]},#${a[0]})`);root.style.setProperty('--onglow',`light-dark(#${a[3]},#${a[1]})`);root.style.setProperty('--hot',`light-dark(#${a[5]},#${a[4]})`);root.style.setProperty('--onhot',`light-dark(#fff,#${a[1]})`);calm()}
 function motiv(m){root.dataset.motiv=m;store('motiv',m);for(const b of $('motiv').children)b.setAttribute('aria-pressed',b.dataset.motiv==m);look()}
 $('motiv').onclick=e=>{const b=e.target.closest('button');if(b)motiv(b.dataset.motiv)};mqDark.addEventListener('change',look);
@@ -122,18 +137,21 @@ $('pohyb').onclick=()=>{moving=!moving;store('pohyb',moving?'ano':'nie');motion(
 function motion(){$('pohyb').setAttribute('aria-checked',moving);$('pohyb').firstChild.className='orb'+(moving?' lit':'');$('bar').classList.toggle('still',still());calm()}mqStill.addEventListener('change',motion);
 
 /* Scéna: sklenená guľa s guľôčkami osudia. Je len ozdoba, nič nevyberá ani neukazuje výsledok. Jednotka je polomer gule ako v Globe.kt. */
-const cv=$('stage'),cx=cv.getContext('2d'),G={n:0,r:.166,s:.22,goal:.22,tone:false,x:[],y:[],z:[],vx:[],vy:[],vz:[],a:[]},P={x:0,y:0,r:0,home:1},T={x:0,y:0,r:0,home:1},EYE_Y=.75,EYE_Z=6.5;let cap=.7,lastT=0;
+const cv=$('stage'),cx=cv.getContext('2d'),G={n:0,r:.166,s:.22,goal:.22,tone:false,prog:null,x:[],y:[],z:[],vx:[],vy:[],vz:[],a:[]},P={x:0,y:0,r:0,home:1},T={x:0,y:0,r:0,home:1},EYE_Y=.75,EYE_Z=6.5;let cap=.7,lastT=0,mouse=null;
+// Myš guľôčky jemne rozhrnie.
+addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mouse=[(e.clientX-b.left-P.x)/P.r,(P.y-e.clientY+b.top)/P.r]});root.addEventListener('pointerleave',()=>mouse=null);
 function fill(n,tone){G.tone=tone;if(G.n==n)return;G.n=n;G.r=.166*(35/n)**.28;const R=.95-G.r;let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
  for(let i=0;i<n;i++){for(let t=0;t<80;t++){const u=rnd()*2-1,f=rnd()*6.2832,q=R*Math.cbrt(rnd()),w=Math.sqrt(1-u*u);G.x[i]=q*w*Math.cos(f);G.y[i]=q*u;G.z[i]=q*w*Math.sin(f);let ok=true;for(let j=0;j<i&&ok;j++)ok=Math.hypot(G.x[i]-G.x[j],G.y[i]-G.y[j],G.z[i]-G.z[j])>1.9*G.r;if(ok)break}G.vx[i]=G.vy[i]=G.vz[i]=0;G.a[i]=rnd()*.5-.25}
  const was=G.s;G.s=.9;for(let i=0;i<360;i++)step(1/60);G.s=was}
-function step(dt){const n=G.n,r=G.r,R=.95-r,s=G.s,{x,y,z,vx,vy,vz,a}=G,k=Math.min(1,dt*2.5);
+function step(dt){const n=G.n,r=G.r,R=.95-r,s=G.s,{x,y,z,vx,vy,vz,a}=G,k=Math.min(1,dt*2.5),m=mouse&&Math.hypot(mouse[0],mouse[1])<1.15?mouse:null;
  // Pomalý vír: po obvode hore, stredom dole a okolo zvislej osi.
- for(let i=0;i<n;i++){const q=Math.hypot(x[i],z[i])||.001,in_=-y[i]*1.1;vx[i]+=((-z[i]+x[i]/q*in_)*s-vx[i])*k;vy[i]+=((q-.5)*1.7*s-vy[i])*k;vz[i]+=((x[i]+z[i]/q*in_)*s-vz[i])*k;x[i]+=vx[i]*dt;y[i]+=vy[i]*dt;z[i]+=vz[i]*dt;a[i]+=vx[i]*dt*1.4-a[i]*dt*.6}
+ for(let i=0;i<n;i++){const q=Math.hypot(x[i],z[i])||.001,in_=-y[i]*1.1;vx[i]+=((-z[i]+x[i]/q*in_)*s-vx[i])*k;vy[i]+=((q-.5)*1.7*s-vy[i])*k;vz[i]+=((x[i]+z[i]/q*in_)*s-vz[i])*k;x[i]+=vx[i]*dt;y[i]+=vy[i]*dt;z[i]+=vz[i]*dt;a[i]+=vx[i]*dt*1.4-a[i]*dt*.6
+  if(m){const dx=x[i]-m[0],dy=y[i]-m[1],d=Math.hypot(dx,dy);if(d<.45&&d>.001){const f=(.45-d)*16*dt/d;vx[i]+=dx*f;vy[i]+=dy*f}}}
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const dx=x[j]-x[i],dy=y[j]-y[i],dz=z[j]-z[i],d2=dx*dx+dy*dy+dz*dz;if(d2>=4*r*r||d2<1e-9)continue;const d=Math.sqrt(d2),p=(2*r-d)/2/d;x[i]-=dx*p;y[i]-=dy*p;z[i]-=dz*p;x[j]+=dx*p;y[j]+=dy*p;z[j]+=dz*p;
   const vn=((vx[j]-vx[i])*dx+(vy[j]-vy[i])*dy+(vz[j]-vz[i])*dz)/d2;if(vn<0){const m=vn*.75;vx[i]+=dx*m;vy[i]+=dy*m;vz[i]+=dz*m;vx[j]-=dx*m;vy[j]-=dy*m;vz[j]-=dz*m}}
  for(let i=0;i<n;i++){const d=Math.hypot(x[i],y[i],z[i]);if(d<=R)continue;const q=R/d;x[i]*=q;y[i]*=q;z[i]*=q;const vn=(vx[i]*x[i]+vy[i]*y[i]+vz[i]*z[i])/(R*R);if(vn>0){vx[i]-=x[i]*vn*1.3;vy[i]-=y[i]*vn*1.3;vz[i]-=z[i]*vn*1.3}}}
-function spot(){const w=cv.clientWidth,h=cv.clientHeight;if(mqWide.matches){T.r=Math.min(w*.36,h*.33);T.x=w/2;T.y=h*.47;T.home=1}else if(page=='domov'){T.r=Math.min(150,w*.36);T.x=w/2;T.y=74+T.r;T.home=1}else{T.r=50;T.x=w-26-T.r;T.y=64+T.r;T.home=0}
- root.style.setProperty('--hero',(mqWide.matches?0:page=='domov'?2*T.r+44:20)+'px')}
+function spot(){const w=cv.clientWidth,h=cv.clientHeight;if(mqWide.matches){const home=page=='domov';T.r=home?Math.min(w*.3,h*.25):Math.min(w*.36,h*.33);T.x=w/2;T.y=h*(home?.39:.5);T.home=1}else if(page=='domov'){T.r=Math.min(150,w*.36);T.x=w/2;T.y=92+T.r;T.home=1}else{T.r=50;T.x=w-26-T.r;T.y=64+T.r;T.home=0}
+ root.style.setProperty('--hero',(mqWide.matches?0:page=='domov'?2*T.r+66:20)+'px')}
 function ease(k){let far=0;for(const n in T){const d=T[n]-P[n];far=Math.max(far,Math.abs(d));P[n]+=d*k}if(far<.01&&ease.done)return;ease.done=far<.01;root.style.setProperty('--gx',P.x+'px');root.style.setProperty('--gy',P.y+'px');root.style.setProperty('--gr',P.r+'px');root.style.setProperty('--home',P.home.toFixed(3))}
 function scene(){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight,W=Math.round(w*d),H=Math.round(h*d);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);const k=P.r,X=P.x,Y=P.y,p=PAL,day=p.light>.5,ring=(r,a=0,b=6.2832)=>{cx.beginPath();cx.arc(X,Y,r,a,b)};if(k<2||!G.n)return;
@@ -147,7 +165,11 @@ function scene(){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.c
  // Sklo: mäkký okraj, tenká hrana a odlesky.
  g=cx.createRadialGradient(X,Y,k*.7,X,Y,k);g.addColorStop(0,rgb(p.glass,0));g.addColorStop(.85,rgb(p.glass,day?.07:.1));g.addColorStop(1,rgb(p.glass,day?.34:.4));ring(k);cx.fillStyle=g;cx.fill();
  ring(k*.99);cx.lineWidth=k*.014;cx.strokeStyle=rgb(p.glass,day?.7:.75);cx.stroke();cx.lineCap='round';
- ring(k*.925,3.5,4.2);cx.lineWidth=k*.032;cx.strokeStyle=rgb(p.lamp,day?.9:.22);cx.stroke();ring(k*.935,.55,.8);cx.lineWidth=k*.016;cx.strokeStyle=rgb(p.lamp,day?.75:.1);cx.stroke()}
+ ring(k*.925,3.5,4.2);cx.lineWidth=k*.032;cx.strokeStyle=rgb(p.lamp,day?.9:.22);cx.stroke();ring(k*.935,.55,.8);cx.lineWidth=k*.016;cx.strokeStyle=rgb(p.lamp,day?.75:.1);cx.stroke()
+ // Priebeh učenia: svetlo v drážke okolo gule a guľôčka na jeho konci.
+ if(G.prog!=null&&k>60){const R=k*1.1,a0=-Math.PI/2,f=Math.min(1,Math.max(.004,G.prog)),a1=a0+6.2832*f,bx=X+R*Math.cos(a1),by=Y+R*Math.sin(a1),br=k*.05;ring(R);cx.lineWidth=k*.03;cx.strokeStyle=rgb(p.groove,.85);cx.stroke();
+  if(cx.createConicGradient){g=cx.createConicGradient(a0,X,Y);g.addColorStop(0,rgb(ACC,.1));g.addColorStop(f,rgb(ACC,.95));g.addColorStop(Math.min(1,f+.002),rgb(ACC,0));cx.strokeStyle=g}else cx.strokeStyle=rgb(ACC,.8);
+  ring(R,a0,a1);cx.lineWidth=k*.018;cx.stroke();g=cx.createRadialGradient(bx,by,0,bx,by,br*2.8);g.addColorStop(0,rgb(ACC,day?.3:.42));g.addColorStop(1,rgb(ACC,0));cx.fillStyle=g;cx.beginPath();cx.arc(bx,by,br*2.8,0,6.2832);cx.fill();cx.drawImage(sprite.lit,bx-br,by-br,2*br,2*br)}}
 /** Keď sa scéna nehýbe, nakreslí ju raz na mieste. */
 function calm(){if(!still()||!sprite.shell)return;spot();ease(1);scene()}
 function frame(t){requestAnimationFrame(frame);if(still()||t-lastT<31)return;const dt=Math.min(.05,(t-lastT)/1000);lastT=t;G.s+=(G.goal-G.s)*Math.min(1,dt*1.2);step(dt);ease(Math.min(1,dt*6));scene()}
@@ -163,27 +185,36 @@ function go(p,move=true){page=p;root.dataset.page=p;try{sessionStorage.strana=p}
  for(const b of $('bar').querySelectorAll('button'))b.toggleAttribute('aria-current',false),b.dataset.p==p&&b.setAttribute('aria-current','page');if(!set){roll.at=p;roll(move)}
  $('side').scrollTop=0;scrollTo(0,0);spot();if(move&&!still())for(let i=0;i<G.n;i++){G.vx[i]-=G.z[i]*1.6;G.vz[i]+=G.x[i]*1.6}calm()}
 $('bar').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.p)};$('gear').onclick=()=>go(page=='nastavenia'?roll.at:'nastavenia');
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input'))return;const p=Object.keys(IC)[+e.key-1];if(p)go(p)});
 
 /* Stav programu. */
 function set(id,html){if(shown[id]===html)return;shown[id]=html;$(id).innerHTML=html;$(id).hidden=!html}
 async function talk(body){try{const r=await fetch(body?'/povel':'/stav',{method:body?'POST':'GET',headers:{'X-Kluc':key},body:body&&JSON.stringify(body)});if(r.ok){data=await r.json();draw()}}catch{G.goal=.22;set('top','<h2>Program je zatvorený</h2><p>Spusti ho znova. Rozrobená práca bude pokračovať.</p>');set('job','')}}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-co]');if(!b)return;if(b.dataset.co==='par'){pairing=!pairing;draw();return}talk({co:b.dataset.co,id:b.dataset.id})});
 const code=d=>`<ul class="code" aria-label="Kód ${esc(d.kod.split('').join(' '))}">${[...d.kod].map((c,i)=>`<li class="orb" style="animation-delay:${i*55}ms">${esc(c)}</li>`).join('')}</ul>`,where=d=>`V appke otvor AI a nájdi Učiť na počítači. Telefón musí byť na tej istej domácej sieti. Keby počítač nenašiel sám, adresa je <code>${esc(d.adresy.join(' alebo ')||'neznáma, počítač nie je v sieti')}</code>.`;
+const phoneRow=(d,p,act)=>{const on=p.videny&&d.teraz-p.videny<15;return`<div class="row"><i class="orb${on?' lit':''}" style="--d:22px"></i><div><b>${esc(p.meno)}</b><small>${p.videny?(on?'pripojený':'naposledy '+when(p.videny)):'od spustenia sa neozval'}</small></div>${act?`<button class="link" data-co="zabudni" data-id="${p.id}">Zrušiť spárovanie</button>`:''}</div>`};
+const jobRow=j=>`<div class="row">${ball(pool(j),partOf(j))}<div><b>${esc(game(j))}</b>, ${when(j.od)}, ${j.stav=='hotovo'?esc(j.popis):j.stav=='chyba'?'nepodarilo sa':'zrušené'}<small>${j.stav=='hotovo'?`${size[j.velkost]}, vyskúšané siete: ${j.vyskusane}, chyba ${num(j.najlepsia)}${j.sampion?`, šampión z telefónu ${num(j.sampion)}`:''}. ${j.dorucene?'Doručené.':'Čaká, kým sa telefón ozve.'}`:esc(j.sprava||'')}</small></div>${j.stav=='hotovo'?`<button class="key" data-co="znova" data-id="${j.id}">Poslať znova</button>`:''}</div>`;
 const ball=(n,part)=>`<i class="orb${part>0?' tone':''}">${n}</i>`,gameId=j=>(j.kluc||'loto5z35:0').split(/[:-]/)[0],partOf=j=>+((j.kluc||'').split(/[:-]/)[1]||0);
 function draw(){const d=data,run=d.prace.find(j=>j.stav=='bezi')||d.prace.find(j=>j.stav=='caka'),last=d.prace[0],none=!d.telefony.length;
  $('who').textContent=d.pc;$('about').textContent=`Orákulum pre počítač ${d.verzia}, ${d.pc}.`;
  if(d.telefony.length>(draw.n??d.telefony.length))pairing=false;draw.n=d.telefony.length;
  // Akcent patrí hre, ktorá sa práve učí; guľa má toľko guľôčok, koľko jej osudie.
  hue=run&&ACCENT[gameId(run)]?gameId(run):'loto5z35';look();fill(run?Math.min(50,pool(run)):35,!!run&&partOf(run)>0);G.goal=run?.stav=='bezi'?1.5:.22;
- if(none)set('top',`${code(d)}<h2>Zadaj tento kód v telefóne</h2><p>${where(d)}</p>`);
- else if(run)set('top',`<div class="game"><i class="orb lit">${pool(run)}</i>${esc(game(run))}</div><h2>${run.stav=='caka'?'Čaká v rade':'Učím sieť'}</h2><p>Telefón môže byť medzitým vypnutý aj mimo domu. Hotovú sieť si vyzdvihne, keď sa znova pripojí.</p>`);
- else set('top',`<h2>${last?.stav=='hotovo'?(last.dorucene?'Sieť je v telefóne':'Sieť je hotová, čaká na telefón'):'Pripravené'}</h2><p>${last?.stav=='hotovo'&&!last.dorucene?'Otvor v telefóne Orákulum, vyzdvihne si ju samo.':'Učenie spustíš v telefóne na stránke AI pri hre, ktorú chceš učiť.'}</p>`);
- if(run&&run.stav=='bezi'){const f=Math.min(1,run.ubehlo/run.sekundy);set('job',`<h3>${esc(run.uloha??'Pripravujem dáta')}</h3><p>${esc(run.siet??'')}${run.parametre?`, ${run.parametre.toLocaleString('sk-SK')} parametrov`:''}. ${esc(run.zariadenie??'')}</p><div class="track" role="progressbar" aria-valuenow="${f*100|0}" aria-label="Uplynutý čas"><i style="width:${f*100}%"></i><b class="orb lit" style="left:${f*100}%"></b></div><p>Ešte ${len(run.sekundy-run.ubehlo)}</p><dl class="facts"><div><dt>Vyskúšané siete</dt><dd>${run.vyskusane}</dd></div><div><dt>Najlepšia chyba</dt><dd>${num(run.najlepsia)}</dd></div>${run.sampion?`<div><dt>Šampión z telefónu</dt><dd>${num(run.sampion)}</dd></div>`:''}<div><dt>Čistá náhoda</dt><dd>${num(luck(run))}</dd></div></dl>${plot(run.krivka||[],luck(run))}<p>${apart(run.krivka)} ${versus(run)} O tom, či sieť nahradí šampióna, rozhodne až súboj v telefóne na ťahoch, ktoré počítač nikdy nedostal.</p>${run.sprava?`<p>${esc(run.sprava)}</p>`:''}<div class="acts"><button class="key hot big" data-co="koniec" data-id="${run.id}">Skončiť a poslať najlepšiu</button><button class="link" data-co="zrus" data-id="${run.id}">Zahodiť</button></div>`)}else set('job','');
+ const on=d.telefony.some(p=>p.videny&&d.teraz-p.videny<15),f=run?.stav=='bezi'?Math.min(1,run.ubehlo/run.sekundy):null;G.prog=f;
+ set('chips',`<span class="chip">${esc(d.pc)}</span><span class="chip"><i class="orb${on?' lit':''}"></i>${none?'Bez telefónu':on?'Telefón pripojený':'Telefón sa neozýva'}</span><span class="chip">${esc(d.zvolene=='auto'?d.zariadenia[0].meno:d.zariadenia.find(z=>z.id==d.zvolene)?.meno)}</span>`);
+ // Hlavička stavu: v širokom okne pod guľou, v úzkom na stránke. Ukáže sa len jedna.
+ const head=none?`${code(d)}<h2>Zadaj tento kód v telefóne</h2><p>V appke otvor AI a nájdi Učiť na počítači.</p>`
+  :run?`<div class="game"><i class="orb lit">${pool(run)}</i>${esc(game(run))}</div><h2>${run.stav=='caka'?'Čaká v rade':'Učím sieť'}</h2>${f==null?'<p>Začne sa, keď skončí práca pred ňou.</p>':`<div class="left">${len(run.sekundy-run.ubehlo)}<span>do konca</span></div>`}`
+  :`<h2>${last?.stav=='hotovo'?(last.dorucene?'Sieť je v telefóne':'Sieť je hotová, čaká na telefón'):'Pripravené'}</h2><p>${last?.stav=='hotovo'&&!last.dorucene?'Otvor v telefóne Orákulum, vyzdvihne si ju samo.':'Učenie spustíš v telefóne na stránke AI pri hre, ktorú chceš učiť.'}</p>`;
+ set('top',head);set('cap',head);
+ set('more',run?'':none?`<h3>Ako začať</h3><ol class="steps"><li><i class="orb">1</i><p>V telefóne otvor Orákulum, stránku AI, a ťukni na Učiť na počítači.</p></li><li><i class="orb">2</i><p>Opíš kód z guľôčok. Telefón musí byť na tej istej domácej sieti. Keby počítač nenašiel sám, adresa je <code>${esc(d.adresy.join(' alebo ')||'neznáma, počítač nie je v sieti')}</code>.</p></li><li><i class="orb">3</i><p>Zvoľ hru, veľkosť siete a čas. Toto okno aj čierne okno programu nechaj otvorené.</p></li></ol>`
+  :`<h3>Telefóny</h3><div class="rows">${d.telefony.map(p=>phoneRow(d,p)).join('')}</div>${last?`<h3 style="margin-top:28px">Posledná práca</h3><div class="rows">${jobRow(last)}</div>`:''}`);
+ if(f!=null){set('job',`<h3>${esc(run.uloha??'Pripravujem dáta')}</h3><p>${esc(run.siet??'')}${run.parametre?`, ${run.parametre.toLocaleString('sk-SK')} parametrov`:''}. ${esc(run.zariadenie??'')}</p><div class="track" role="progressbar" aria-valuenow="${f*100|0}" aria-label="Uplynutý čas"><i style="width:${f*100}%"></i><b class="orb lit" style="left:${f*100}%"></b></div><dl class="facts"><div><dt>Vyskúšané siete</dt><dd>${run.vyskusane}</dd></div><div><dt>Najlepšia chyba</dt><dd>${num(run.najlepsia)}</dd></div>${run.sampion?`<div><dt>Šampión z telefónu</dt><dd>${num(run.sampion)}</dd></div>`:''}<div><dt>Čistá náhoda</dt><dd>${num(luck(run))}</dd></div></dl>${plot(run.krivka||[],luck(run))}<p>${apart(run.krivka)} ${versus(run)} O tom, či sieť nahradí šampióna, rozhodne až súboj v telefóne na ťahoch, ktoré počítač nikdy nedostal.</p>${run.sprava?`<p>${esc(run.sprava)}</p>`:''}<p>Telefón môže byť medzitým vypnutý aj mimo domu. Hotovú sieť si vyzdvihne, keď sa znova pripojí.</p><div class="acts"><button class="key hot big" data-co="koniec" data-id="${run.id}">Skončiť a poslať najlepšiu</button><button class="link" data-co="zrus" data-id="${run.id}">Zahodiť</button></div>`)}else set('job','');
  $('devtext').textContent='Vybrané: '+(d.zvolene=='auto'?d.zariadenia[0].meno+' (automaticky)':d.zariadenia.find(z=>z.id==d.zvolene)?.meno)+'. Zmena platí od ďalšej práce.'+(d.varovanie?' '+d.varovanie:'');
  set('dev',[{id:'auto',meno:'Automaticky'},...d.zariadenia.map(z=>({id:z.id,meno:z.id=='cpu'?'Procesor':'Grafická karta'}))].map(z=>`<button data-co="zariadenie" data-id="${z.id}" aria-pressed="${d.zvolene==z.id}">${z.meno}</button>`).join(''));
- set('phones',`<h2>Telefóny</h2>${none?'<p>Zatiaľ nie je spárovaný žiadny telefón. Kód na spárovanie je na stránke Domov.</p>':`<div class="rows">${d.telefony.map(p=>{const on=p.videny&&d.teraz-p.videny<15;return`<div class="row"><i class="orb${on?' lit':''}" style="--d:22px"></i><div><b>${esc(p.meno)}</b><small>${p.videny?(on?'pripojený':'naposledy '+when(p.videny)):'od spustenia sa neozval'}</small></div><button class="link" data-co="zabudni" data-id="${p.id}">Zrušiť spárovanie</button></div>`}).join('')}</div>${pairing?`<section style="margin-top:12px">${code(d)}<h3>Zadaj tento kód v ďalšom telefóne</h3><p>${where(d)}</p><div class="acts"><button class="key" data-co="par">Zavrieť</button></div></section>`:'<div class="acts"><button class="key" data-co="par">Spárovať ďalší</button></div>'}`}`);
+ set('phones',`<h2>Telefóny</h2>${none?'<p>Zatiaľ nie je spárovaný žiadny telefón. Kód na spárovanie je na stránke Domov.</p>':`<div class="rows">${d.telefony.map(p=>phoneRow(d,p,true)).join('')}</div>${pairing?`<section style="margin-top:12px">${code(d)}<h3>Zadaj tento kód v ďalšom telefóne</h3><p>${where(d)}</p><div class="acts"><button class="key" data-co="par">Zavrieť</button></div></section>`:'<div class="acts"><button class="key" data-co="par">Spárovať ďalší</button></div>'}`}`);
  set('mlist',d.modely.map(m=>`<div class="row">${ball(Math.round(Math.exp(m.nahoda)),partOf(m))}<div><b>${esc(m.nazov)}</b><small>${m.povod?`${esc(m.povod[0].toUpperCase()+m.povod.slice(1))}${m.trenovane?', '+new Date(m.trenovane).toLocaleString('sk-SK',{day:'numeric',month:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):''}${m.popis?'. '+esc(m.popis):''}. ${m.validacia==null?'Chyba na overení nie je známa':`Chyba na overení ${num(m.validacia)}`}, náhoda ${num(m.nahoda)}${m.validacia==null?'':m.validacia<m.nahoda?`: o ${num(m.nahoda-m.validacia)} menšia, čo ešte neznamená lepší tip`:`: o ${num(m.validacia-m.nahoda)} väčšia`}.`:'Bez siete. Pribudne po učení alebo importe.'}</small></div>${m.povod?`<button class="link" data-co="odstran" data-id="${m.kluc}">Odstrániť</button>`:''}</div>`).join(''));
- const old=d.prace.filter(j=>j!=run);set('old',`<h2>Práce</h2>${old.length?`<div class="rows">${old.map(j=>`<div class="row">${ball(pool(j),partOf(j))}<div><b>${esc(game(j))}</b>, ${when(j.od)}, ${j.stav=='hotovo'?esc(j.popis):j.stav=='chyba'?'nepodarilo sa':'zrušené'}<small>${j.stav=='hotovo'?`${size[j.velkost]}, vyskúšané siete: ${j.vyskusane}, chyba ${num(j.najlepsia)}${j.sampion?`, šampión z telefónu ${num(j.sampion)}`:''}. ${j.dorucene?'Doručené.':'Čaká, kým sa telefón ozve.'}`:esc(j.sprava||'')}</small></div>${j.stav=='hotovo'?`<button class="key" data-co="znova" data-id="${j.id}">Poslať znova</button>`:''}</div>`).join('')}</div>`:`<p>${run?'Okrem práce, ktorá práve beží, tu zatiaľ nič nie je.':'Zatiaľ tu nič nie je. Učenie spustíš v telefóne na stránke AI pri hre, ktorú chceš učiť.'}</p>`}`);calm()}
+ const old=d.prace.filter(j=>j!=run);set('old',`<h2>Práce</h2>${old.length?`<div class="rows">${old.map(jobRow).join('')}</div>`:`<p>${run?'Okrem práce, ktorá práve beží, tu zatiaľ nič nie je.':'Zatiaľ tu nič nie je. Učenie spustíš v telefóne na stránke AI pri hre, ktorú chceš učiť.'}</p>`}`);calm()}
 function apart(k){if(!k||k.length<4)return'';const l=k.slice(-4),bad=[1,2,3].every(i=>l[i][0]<l[i-1][0]&&l[i][1]>l[i-1][1]),g=l[3][1]-l[3][0];
  return bad?'Chyba na učení klesá a na overení tri epochy rastie: sieť sa začína učiť naspamäť. Učenie tejto siete sa zastaví a platí jej najlepšia epocha.':`Overenie je o ${num(Math.abs(g))} ${g<0?'nižšie':'vyššie'} než učenie.`}
 function note(t,bad){const n=$('mnote');n.textContent=t;n.style.color=bad?'var(--hot)':''}
@@ -194,7 +225,7 @@ function versus(j){const g=j.sampion-j.najlepsia;if(!isFinite(g))return'Nižšia
  return g>0?`Najlepšia sieť je tu o ${num(g)} lepšia než šampión z telefónu. Je to len predbežné: počítač ju podľa týchto ťahov vyberal, takže na nich má výhodu.`:'Šampióna z telefónu tu zatiaľ žiadna sieť neprekonala.'}
 /* Krivka sa kreslí v skutočnej šírke stĺpca, aby sa text nenaťahoval. */
 let PW=820;function plot(k,U){if(k.length<2)return'';const W=PW=Math.max(280,$('side').clientWidth-parseFloat(getComputedStyle($('side')).paddingLeft)-parseFloat(getComputedStyle($('side')).paddingRight)),H=230,L=54,R=6,all=k.flat().concat(U).filter(v=>isFinite(v)),a=Math.min(...all),b=Math.min(Math.max(...all),U+.5),g=(b-a)*.12||.01,lo=a-g,hi=b+g,x=i=>L+(W-L-R)*i/(k.length-1),y=v=>H-24-(H-34)*(Math.min(v,hi)-lo)/(hi-lo),line=n=>k.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p[n]).toFixed(1)).join('');
- return`<div class="legend"><span style="--c:var(--hot)">overenie</span><span style="--c:var(--soft)">učenie</span><span class="d" style="--c:var(--soft)">čistá náhoda</span></div><svg class="plot" id="plot" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Chyba siete po epochách">${[lo+g,U,hi-g].filter((v,i,l)=>i==1||Math.abs(y(v)-y(U))>18).map(v=>`<text x="0" y="${y(v)+4}">${num(v,3)}</text>`).join('')}<line x1="${L}" x2="${W}" y1="${y(U)}" y2="${y(U)}" stroke="var(--soft)" stroke-dasharray="5 5"/><path d="${line(0)}" fill="none" stroke="var(--soft)" stroke-width="2"/><path d="${line(1)}" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/><text x="${L}" y="${H-2}">1. epocha</text><text x="${W}" y="${H-2}" text-anchor="end">${k.length}. epocha</text></svg>`}
+ return`<div class="legend"><span style="--c:var(--hot)">overenie</span><span style="--c:var(--soft)">učenie</span><span class="d" style="--c:var(--soft)">čistá náhoda</span></div><svg class="plot" id="plot" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Chyba siete po epochách">${[lo+g,U,hi-g].filter((v,i,l)=>i==1||Math.abs(y(v)-y(U))>18).map(v=>`<text x="0" y="${y(v)+4}">${num(v,3)}</text>`).join('')}<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hot);stop-opacity:.18"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></linearGradient></defs><path d="${line(1)}L${x(k.length-1)} ${H-24}L${L} ${H-24}Z" fill="url(#pg)"/><line x1="${L}" x2="${W}" y1="${y(U)}" y2="${y(U)}" stroke="var(--soft)" stroke-dasharray="5 5"/><path d="${line(0)}" fill="none" stroke="var(--soft)" stroke-width="2"/><path d="${line(1)}" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(k.length-1)}" cy="${y(k.at(-1)[1])}" r="5" fill="var(--hot)"/><text x="${L}" y="${H-2}">1. epocha</text><text x="${W}" y="${H-2}" text-anchor="end">${k.length}. epocha</text></svg>`}
 document.addEventListener('mousemove',e=>{const s=e.target.closest?.('#plot'),t=$('tip');if(!s){t.style.opacity=0;return}const k=data.prace.find(j=>j.stav=='bezi')?.krivka;if(!k)return;const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(k.length-1,Math.round(((e.clientX-b.left)/b.width*PW-54)/(PW-60)*(k.length-1))));t.textContent=`${i+1}. epocha: overenie ${num(k[i][1])}, učenie ${num(k[i][0])}`;t.style.cssText=`opacity:1;left:${Math.min(e.clientX+14,innerWidth-300)}px;top:${e.clientY-40}px`});
 
 look();motiv(root.dataset.motiv);motion();fill(35,false);let first='domov';try{first=LABEL[sessionStorage.strana]?sessionStorage.strana:'domov'}catch{}go(first,false);ease(1);scene();

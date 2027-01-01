@@ -57,7 +57,7 @@ Naraz sa učí jedna hra. Euromilióny a Eurojackpot majú dve siete, druhú pre
 Len ťahy na učenie a na zastavenie a doterajšieho šampióna. Posledné ťahy (pri LOTO 5 z 35 asi 700, pri mladších hrách menej) ostávajú v telefóne, lebo na nich sa rozhoduje, či je nová sieť naozaj lepšia. Žrebovanie je náhodné a ani obrovská sieť nezvyšuje šancu na výhru.
 
 ## Okno programu
-Okno vyzerá ako appka v telefóne: sklenená guľa s guľôčkami, dole lišta so stránkami Domov, Siete, Práce a Telefóny, nastavenia pod ikonou vpravo hore. Svetlý alebo tmavý motív sa riadi nastavením systému; v Nastaveniach, Vzhľad, sa dá zvoliť natrvalo. Pohyb gule je len ozdoba a dá sa tam vypnúť.
+Okno má dizajn appky prispôsobený monitoru: vľavo sklenená guľa s guľôčkami, pod ňou kód na spárovanie alebo čas do konca učenia, hore lišta so stránkami Domov, Siete, Práce a Telefóny (aj klávesmi 1 až 4), nastavenia pod ikonou vpravo hore. Vľavo dole je tlačidlo Podpor ma na Ko-fi. Svetlý alebo tmavý motív sa riadi nastavením systému; v Nastaveniach, Vzhľad, sa dá zvoliť natrvalo. Pohyb gule je len ozdoba a dá sa tam vypnúť.
 
 ## Import / Export modelov
 Stránka Siete v okne programu je Import / Export modelov. Každá naučená sieť sa odkladá do knižnice v priečinku `modely` pri dátach programu a tabuľka ukazuje pre každú hru, odkiaľ sieť je, kedy sa učila a akú má chybu na overení oproti náhode.
